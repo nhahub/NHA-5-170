@@ -1,0 +1,106 @@
+{
+  "model": "mobilenet_v2",
+  "img_size": 64,
+  "params": 2278955,
+  "size_mb": 9.35,
+  "test_samples": 12630,
+  "accuracy": 0.9834520981789391,
+  "macro_precision": 0.974613347406466,
+  "macro_recall": 0.9823904997653734,
+  "macro_f1": 0.9778188083456044,
+  "weighted_f1": 0.9834307408833258,
+  "worst_classes": [
+    {
+      "class_id": 22,
+      "class_name": "Bumpy road",
+      "f1-score": 0.8837209302325582,
+      "support": 120.0
+    },
+    {
+      "class_id": 37,
+      "class_name": "Go straight or left",
+      "f1-score": 0.9022556390977443,
+      "support": 60.0
+    },
+    {
+      "class_id": 30,
+      "class_name": "Beware of ice/snow",
+      "f1-score": 0.9144736842105263,
+      "support": 150.0
+    },
+    {
+      "class_id": 40,
+      "class_name": "Roundabout mandatory",
+      "f1-score": 0.9405405405405406,
+      "support": 90.0
+    },
+    {
+      "class_id": 0,
+      "class_name": "Speed limit (20km/h)",
+      "f1-score": 0.9516129032258065,
+      "support": 60.0
+    }
+  ],
+  "top_confusions": [
+    {
+      "true": 22,
+      "pred": 25,
+      "count": 18,
+      "true_name": "Bumpy road",
+      "pred_name": "Road work"
+    },
+    {
+      "true": 3,
+      "pred": 5,
+      "count": 17,
+      "true_name": "Speed limit (60km/h)",
+      "pred_name": "Speed limit (80km/h)"
+    },
+    {
+      "true": 18,
+      "pred": 26,
+      "count": 12,
+      "true_name": "General caution",
+      "pred_name": "Traffic signals"
+    },
+    {
+      "true": 35,
+      "pred": 37,
+      "count": 12,
+      "true_name": "Ahead only",
+      "pred_name": "Go straight or left"
+    },
+    {
+      "true": 11,
+      "pred": 30,
+      "count": 12,
+      "true_name": "Right-of-way at the next intersection",
+      "pred_name": "Beware of ice/snow"
+    },
+    {
+      "true": 8,
+      "pred": 5,
+      "count": 9,
+      "true_name": "Speed limit (120km/h)",
+      "pred_name": "Speed limit (80km/h)"
+    },
+    {
+      "true": 1,
+      "pred": 15,
+      "count": 6,
+      "true_name": "Speed limit (30km/h)",
+      "pred_name": "No vehicles"
+    },
+    {
+      "true": 35,
+      "pred": 34,
+      "count": 6,
+      "true_name": "Ahead only",
+      "pred_name": "Turn left ahead"
+    }
+  ],
+  "best_epoch": 11,
+  "val_macro_f1": 0.9830338469141298,
+  "latency_ms_mean": 78.27403692540545,
+  "latency_ms_p95": 86.98889006627724
+}

@@ -1,0 +1,63 @@
+[data] preprocessing 39209 train + 12630 test images at 48px ...
+[train] model=baseline_cnn params=1,075,915 img=48 train=31380 val=7829 lr=0.002 epochs=20 device=cuda
+[train] epoch=1 train_loss=3.3262 train_acc=0.1349 val_loss=2.4803 val_acc=0.4306 val_macro_f1=0.3786 epoch_seconds=14.6000
+[train] epoch=2 train_loss=1.8882 train_acc=0.5534 val_loss=1.6119 val_acc=0.7576 val_macro_f1=0.7499 epoch_seconds=12.6000
+[train] epoch=3 train_loss=1.2193 train_acc=0.8169 val_loss=1.1610 val_acc=0.9181 val_macro_f1=0.9252 epoch_seconds=11.1000
+[train] epoch=4 train_loss=0.9942 train_acc=0.9105 val_loss=1.0700 val_acc=0.9622 val_macro_f1=0.9540 epoch_seconds=11.1000
+[train] epoch=5 train_loss=0.8649 train_acc=0.9579 val_loss=0.9571 val_acc=0.9783 val_macro_f1=0.9764 epoch_seconds=10.9000
+[train] epoch=6 train_loss=0.8116 train_acc=0.9720 val_loss=0.9278 val_acc=0.9826 val_macro_f1=0.9811 epoch_seconds=10.5000
+[train] epoch=7 train_loss=0.7660 train_acc=0.9818 val_loss=0.9045 val_acc=0.9853 val_macro_f1=0.9862 epoch_seconds=11.2000
+[train] epoch=8 train_loss=0.7460 train_acc=0.9866 val_loss=0.8736 val_acc=0.9885 val_macro_f1=0.9871 epoch_seconds=11.2000
+[train] epoch=9 train_loss=0.7247 train_acc=0.9907 val_loss=0.8544 val_acc=0.9939 val_macro_f1=0.9928 epoch_seconds=11.3000
+[train] epoch=10 train_loss=0.7175 train_acc=0.9915 val_loss=0.8612 val_acc=0.9944 val_macro_f1=0.9926 epoch_seconds=11.3000
+[train] epoch=11 train_loss=0.7044 train_acc=0.9932 val_loss=0.8555 val_acc=0.9949 val_macro_f1=0.9953 epoch_seconds=11.2000
+[train] epoch=12 train_loss=0.6971 train_acc=0.9944 val_loss=0.8436 val_acc=0.9945 val_macro_f1=0.9924 epoch_seconds=11.0000
+[train] epoch=13 train_loss=0.6886 train_acc=0.9958 val_loss=0.8331 val_acc=0.9968 val_macro_f1=0.9962 epoch_seconds=10.4000
+[train] epoch=14 train_loss=0.6854 train_acc=0.9957 val_loss=0.8309 val_acc=0.9968 val_macro_f1=0.9958 epoch_seconds=11.1000
+[train] epoch=15 train_loss=0.6769 train_acc=0.9972 val_loss=0.8243 val_acc=0.9968 val_macro_f1=0.9951 epoch_seconds=11.2000
+[train] epoch=16 train_loss=0.6731 train_acc=0.9977 val_loss=0.8256 val_acc=0.9963 val_macro_f1=0.9949 epoch_seconds=11.2000
+[train] epoch=17 train_loss=0.6699 train_acc=0.9981 val_loss=0.8236 val_acc=0.9959 val_macro_f1=0.9948 epoch_seconds=11.2000
+[train] epoch=18 train_loss=0.6672 train_acc=0.9984 val_loss=0.8198 val_acc=0.9969 val_macro_f1=0.9955 epoch_seconds=11.3000
+[train] early stopping at epoch 18
+[train] done: {'model': 'baseline_cnn', 'img_size': 48, 'params': 1075915, 'lr': 0.002, 'batch_size': 128, 'epochs_run': 18, 'best_val_macro_f1': 0.9961586751048138, 'train_minutes': 3.41, 'seed': 42, 'device': 'Tesla T4', 'finished': '2026-11-30T05:30:16', 'checkpoint': 'baseline_cnn.pt'}
+[data] preprocessing 39209 train + 12630 test images at 64px ...
+Downloading: "https://download.pytorch.org/models/resnet18-f37072fd.pth" to /root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth
+
+  0%|          | 0.00/44.7M [00:00<?, ?B/s]
+ 21%|██▏       | 9.50M/44.7M [00:00<00:00, 99.4MB/s]
+ 55%|█████▌    | 24.6M/44.7M [00:00<00:00, 134MB/s] 
+ 92%|█████████▏| 40.9M/44.7M [00:00<00:00, 151MB/s]
+100%|██████████| 44.7M/44.7M [00:00<00:00, 146MB/s]
+[train] model=resnet18 params=11,198,571 img=64 train=31380 val=7829 lr=0.001 epochs=12 device=cuda
+[train] epoch=1 train_loss=2.0213 train_acc=0.5547 val_loss=1.2136 val_acc=0.8766 val_macro_f1=0.8828 epoch_seconds=21.5000
+[train] epoch=2 train_loss=0.8206 train_acc=0.9465 val_loss=1.1087 val_acc=0.9271 val_macro_f1=0.9072 epoch_seconds=20.0000
+[train] epoch=3 train_loss=0.7065 train_acc=0.9751 val_loss=0.9211 val_acc=0.9647 val_macro_f1=0.9599 epoch_seconds=18.9000
+[train] epoch=4 train_loss=0.6693 train_acc=0.9865 val_loss=0.8642 val_acc=0.9831 val_macro_f1=0.9739 epoch_seconds=19.3000
+[train] epoch=5 train_loss=0.6537 train_acc=0.9910 val_loss=0.9859 val_acc=0.9470 val_macro_f1=0.9448 epoch_seconds=18.5000
+[train] epoch=6 train_loss=0.6459 train_acc=0.9911 val_loss=0.8409 val_acc=0.9866 val_macro_f1=0.9792 epoch_seconds=19.4000
+[train] epoch=7 train_loss=0.6293 train_acc=0.9960 val_loss=0.8292 val_acc=0.9882 val_macro_f1=0.9819 epoch_seconds=18.7000
+[train] epoch=8 train_loss=0.6244 train_acc=0.9979 val_loss=0.8319 val_acc=0.9891 val_macro_f1=0.9824 epoch_seconds=19.3000
+[train] epoch=9 train_loss=0.6205 train_acc=0.9987 val_loss=0.8336 val_acc=0.9872 val_macro_f1=0.9821 epoch_seconds=18.7000
+[train] epoch=10 train_loss=0.6177 train_acc=0.9993 val_loss=0.8291 val_acc=0.9880 val_macro_f1=0.9829 epoch_seconds=19.1000
+[train] epoch=11 train_loss=0.6172 train_acc=0.9995 val_loss=0.8238 val_acc=0.9886 val_macro_f1=0.9832 epoch_seconds=18.7000
+[train] epoch=12 train_loss=0.6174 train_acc=0.9994 val_loss=0.8231 val_acc=0.9894 val_macro_f1=0.9837 epoch_seconds=19.3000
+[train] done: {'model': 'resnet18', 'img_size': 64, 'params': 11198571, 'lr': 0.001, 'batch_size': 128, 'epochs_run': 12, 'best_val_macro_f1': 0.983650494588671, 'train_minutes': 3.88, 'seed': 42, 'device': 'Tesla T4', 'finished': '2026-11-30T05:34:37', 'checkpoint': 'resnet18.pt'}
+Downloading: "https://download.pytorch.org/models/mobilenet_v2-b0353104.pth" to /root/.cache/torch/hub/checkpoints/mobilenet_v2-b0353104.pth
+
+  0%|          | 0.00/13.6M [00:00<?, ?B/s]
+ 89%|████████▊ | 12.0M/13.6M [00:00<00:00, 126MB/s]
+100%|██████████| 13.6M/13.6M [00:00<00:00, 132MB/s]
+[train] model=mobilenet_v2 params=2,278,955 img=64 train=31380 val=7829 lr=0.001 epochs=12 device=cuda
+[train] epoch=1 train_loss=2.1834 train_acc=0.5015 val_loss=1.3973 val_acc=0.8136 val_macro_f1=0.7976 epoch_seconds=37.7000
+[train] epoch=2 train_loss=0.8783 train_acc=0.9166 val_loss=1.1493 val_acc=0.9082 val_macro_f1=0.9033 epoch_seconds=19.9000
+[train] epoch=3 train_loss=0.7488 train_acc=0.9639 val_loss=0.9087 val_acc=0.9651 val_macro_f1=0.9660 epoch_seconds=19.3000
+[train] epoch=4 train_loss=0.6825 train_acc=0.9807 val_loss=0.8988 val_acc=0.9693 val_macro_f1=0.9727 epoch_seconds=19.9000
+[train] epoch=5 train_loss=0.6465 train_acc=0.9892 val_loss=0.8757 val_acc=0.9716 val_macro_f1=0.9700 epoch_seconds=19.2000
+[train] epoch=6 train_loss=0.6392 train_acc=0.9918 val_loss=0.8621 val_acc=0.9780 val_macro_f1=0.9729 epoch_seconds=19.8000
+[train] epoch=7 train_loss=0.6273 train_acc=0.9956 val_loss=0.8535 val_acc=0.9793 val_macro_f1=0.9756 epoch_seconds=19.1000
+[train] epoch=8 train_loss=0.6282 train_acc=0.9955 val_loss=0.8573 val_acc=0.9826 val_macro_f1=0.9771 epoch_seconds=19.9000
+[train] epoch=9 train_loss=0.6214 train_acc=0.9971 val_loss=0.8477 val_acc=0.9812 val_macro_f1=0.9782 epoch_seconds=19.1000
+[train] epoch=10 train_loss=0.6177 train_acc=0.9979 val_loss=0.8334 val_acc=0.9854 val_macro_f1=0.9822 epoch_seconds=20.1000
+[train] epoch=11 train_loss=0.6162 train_acc=0.9987 val_loss=0.8338 val_acc=0.9857 val_macro_f1=0.9830 epoch_seconds=19.1000
+[train] epoch=12 train_loss=0.6163 train_acc=0.9987 val_loss=0.8341 val_acc=0.9849 val_macro_f1=0.9815 epoch_seconds=19.9000
+[train] done: {'model': 'mobilenet_v2', 'img_size': 64, 'params': 2278955, 'lr': 0.001, 'batch_size': 128, 'epochs_run': 12, 'best_val_macro_f1': 0.9830338469141298, 'train_minutes': 4.22, 'seed': 42, 'device': 'Tesla T4', 'finished': '2026-11-30T05:38:56', 'checkpoint': 'mobilenet_v2.pt'}

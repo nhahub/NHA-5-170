@@ -1,0 +1,10 @@
+# Render.com blueprint: New + > Blueprint > select this repository.
+services:
+  - type: web
+    name: tsr-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8000"

@@ -1,0 +1,107 @@
+{
+  "model": "baseline_cnn",
+  "img_size": 48,
+  "params": 1075915,
+  "size_mb": 4.32,
+  "test_samples": 12630,
+  "accuracy": 0.9936658749010293,
+  "macro_precision": 0.9904345932444676,
+  "macro_recall": 0.9929200698470162,
+  "macro_f1": 0.9915258699414318,
+  "weighted_f1": 0.9936659931202246,
+  "worst_classes": [
+    {
+      "class_id": 22,
+      "class_name": "Bumpy road",
+      "f1-score": 0.9519650655021834,
+      "support": 120.0
+    },
+    {
+      "class_id": 40,
+      "class_name": "Roundabout mandatory",
+      "f1-score": 0.9617486338797814,
+      "support": 90.0
+    },
+    {
+      "class_id": 42,
+      "class_name": "End of no passing by vehicles over 3.5 t",
+      "f1-score": 0.9625668449197861,
+      "support": 90.0
+    },
+    {
+      "class_id": 21,
+      "class_name": "Double curve",
+      "f1-score": 0.972972972972973,
+      "support": 90.0
+    },
+    {
+      "class_id": 6,
+      "class_name": "End of speed limit (80km/h)",
+      "f1-score": 0.9761092150170648,
+      "support": 150.0
+    }
+  ],
+  "top_confusions": [
+    {
+      "true": 22,
+      "pred": 25,
+      "count": 11,
+      "true_name": "Bumpy road",
+      "pred_name": "Road work"
+    },
+    {
+      "true": 3,
+      "pred": 5,
+      "count": 10,
+      "true_name": "Speed limit (60km/h)",
+      "pred_name": "Speed limit (80km/h)"
+    },
+    {
+      "true": 6,
+      "pred": 42,
+      "count": 5,
+      "true_name": "End of speed limit (80km/h)",
+      "pred_name": "End of no passing by vehicles over 3.5 t"
+    },
+    {
+      "true": 18,
+      "pred": 21,
+      "count": 5,
+      "true_name": "General caution",
+      "pred_name": "Double curve"
+    },
+    {
+      "true": 5,
+      "pred": 7,
+      "count": 5,
+      "true_name": "Speed limit (80km/h)",
+      "pred_name": "Speed limit (100km/h)"
+    },
+    {
+      "true": 38,
+      "pred": 40,
+      "count": 4,
+      "true_name": "Keep right",
+      "pred_name": "Roundabout mandatory"
+    },
+    {
+      "true": 18,
+      "pred": 24,
+      "count": 3,
+      "true_name": "General caution",
+      "pred_name": "Road narrows on the right"
+    },
+    {
+      "true": 25,
+      "pred": 27,
+      "count": 2,
+      "true_name": "Road work",
+      "pred_name": "Pedestrians"
+    }
+  ],
+  "best_epoch": 13,
+  "val_macro_f1": 0.9961586751048138,
+  "latency_ms_mean": 27.356765643120386,
+  "latency_ms_p95": 31.27577000996098,
+  "selection_rule": "fastest model with macro F1 >= best - 0.005 and p95 latency < 100.0 ms (best macro F1 = 0.9927)"
+}

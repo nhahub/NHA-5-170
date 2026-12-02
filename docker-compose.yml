@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    image: traffic-sign-recognition:latest
+    ports: ["8000:8000"]
+    restart: unless-stopped
+
+  ui:
+    image: traffic-sign-recognition:latest
+    depends_on: [api]
+    command: ["streamlit", "run", "app/streamlit_app.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+    environment:
+      TSR_API_URL: http://api:8000
+    ports: ["8501:8501"]
+    restart: unless-stopped

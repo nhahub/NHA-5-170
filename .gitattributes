@@ -1,0 +1,9 @@
+* text=auto
+*.pt binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.ppm binary

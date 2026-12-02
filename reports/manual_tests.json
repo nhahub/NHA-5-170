@@ -1,0 +1,51 @@
+[
+  {
+    "id": "MT-01",
+    "scenario": "UI image tab: pick sample class_25.png (UI -> live FastAPI on :8010)",
+    "expected": "Class name, confidence and top-5 chart shown",
+    "actual": "'Road work (class 25)', 85.7%, top-5 bar chart rendered",
+    "status": "PASS"
+  },
+  {
+    "id": "MT-02",
+    "scenario": "Live API error paths via curl: corrupt PNG, text/plain, no file, 6 MB file",
+    "expected": "400, 415, 422, 413 with JSON detail",
+    "actual": "400, 415, 422, 413",
+    "status": "PASS"
+  },
+  {
+    "id": "MT-03",
+    "scenario": "UI model tab",
+    "expected": "Comparison table + selected-model KPIs",
+    "actual": "baseline_cnn, 99.37% accuracy, macro F1 0.992, 27.4 ms",
+    "status": "PASS"
+  },
+  {
+    "id": "MT-04",
+    "scenario": "UI video tab: process bundled demo clip (300 frames, threshold 0.85)",
+    "expected": "Annotated frames, download button, FPS >= 10",
+    "actual": "300 frames, 285 labelled boxes, 11.98 FPS, 6 annotated frames, download offered",
+    "status": "PASS"
+  },
+  {
+    "id": "MT-05",
+    "scenario": "Live API /predict (Stop sign) and /predict/batch (2 images)",
+    "expected": "Correct classes and latency reported",
+    "actual": "Stop 96.3%; Speed limit (30km/h) 75.1% and Turn right ahead 97.0%; warm latency ~34 ms (first cold request 453 ms)",
+    "status": "PASS"
+  },
+  {
+    "id": "MT-06",
+    "scenario": "Video recognition accuracy on the 21 signs in the demo clip",
+    "expected": "No wrong labels; misses documented",
+    "actual": "14/21 signs recognised, 0 wrong labels; 7 missed by the colour region proposer (white/grey or low-saturation signs)",
+    "status": "PASS (with documented limitation)"
+  },
+  {
+    "id": "MT-07",
+    "scenario": "UI at phone width (428 px)",
+    "expected": "Layout stacks without horizontal scroll",
+    "actual": "Columns stacked; chart and result readable",
+    "status": "PASS"
+  }
+]

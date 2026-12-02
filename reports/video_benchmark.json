@@ -1,0 +1,41 @@
+{
+  "frames": 400,
+  "detections": 378,
+  "processing_fps": 11.87,
+  "seconds": 33.7,
+  "resolution": "640x360",
+  "classes_seen": {
+    "Yield": 29,
+    "General caution": 11,
+    "Double curve": 33,
+    "No vehicles": 36,
+    "No entry": 3,
+    "Ahead only": 28,
+    "Roundabout mandatory": 35,
+    "Go straight or right": 28,
+    "Go straight or left": 36,
+    "No passing": 36,
+    "Speed limit (50km/h)": 34,
+    "Road narrows on the right": 1,
+    "Speed limit (80km/h)": 32,
+    "Turn right ahead": 36
+  },
+  "model": "baseline_cnn",
+  "confidence_threshold": 0.85,
+  "cpu": "Intel64 Family 6 Model 166 Stepping 0, GenuineIntel",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "note": "Synthetic clip built from GTSRB test images; HSV colour region proposals + classifier.",
+  "signs_in_clip": 21,
+  "signs_recognised": 14,
+  "signs_missed": 7,
+  "false_labels": 0,
+  "missed_classes": [
+    "Bumpy road",
+    "Dangerous curve to the right",
+    "End of all speed and passing limits",
+    "No passing for vehicles over 3.5 t",
+    "Pedestrians",
+    "Speed limit (30km/h)",
+    "Wild animals crossing"
+  ]
+}

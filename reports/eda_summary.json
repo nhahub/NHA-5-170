@@ -1,0 +1,22 @@
+{
+  "train_images": 39209,
+  "test_images": 12630,
+  "classes": 43,
+  "train_split_images": 31380,
+  "val_split_images": 7829,
+  "physical_tracks": 1307,
+  "tracks_per_class_min": 7,
+  "tracks_per_class_max": 75,
+  "images_per_class_min": 210,
+  "images_per_class_max": 2250,
+  "imbalance_ratio": 10.71,
+  "width_min": 25,
+  "width_max": 243,
+  "height_min": 25,
+  "height_max": 225,
+  "median_size": "43x43",
+  "brightness_mean": 82.5,
+  "dark_images_pct(mean<50)": 29.6,
+  "train_val_track_overlap": 0,
+  "unreadable_files": 0
+}

@@ -1,0 +1,4 @@
+model,img_size,params,lr,batch_size,epochs_run,best_val_macro_f1,train_minutes,seed,device,finished,checkpoint
+baseline_cnn,48,1075915,0.002,128,18,0.9961586751048138,3.41,42,Tesla T4,2026-11-30T05:30:16,baseline_cnn.pt
+resnet18,64,11198571,0.001,128,12,0.983650494588671,3.88,42,Tesla T4,2026-11-30T05:34:37,resnet18.pt
+mobilenet_v2,64,2278955,0.001,128,12,0.9830338469141298,4.22,42,Tesla T4,2026-11-30T05:38:56,mobilenet_v2.pt

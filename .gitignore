@@ -1,56 +1,26 @@
-# Python
-__pycache__/
-*.py[cod]
-*.pyd
-
-# Virtual environments
+# environments
 .venv/
 venv/
-env/
-
-# Testing / coverage
+__pycache__/
+*.pyc
 .pytest_cache/
-.coverage
-htmlcov/
-coverage.xml
-
-# Jupyter
 .ipynb_checkpoints/
 
-# Environment / secrets
-.env
-.env.*
-!.env.example
-
-# IDE / editors
-.vscode/
-.idea/
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Logs
-*.log
-
-# Data
+# data (download with scripts/download_data.py)
 data/raw/
 data/processed/
 
-# Trained models / checkpoints
-models/*.pt
-models/*.pth
-models/*.onnx
-models/*.h5
-models/*.keras
-models/*.pkl
-models/*.joblib
+# large intermediate checkpoints (best_model.pt is committed)
+models/resnet18.pt
+models/mobilenet_v2.pt
 
-# Experiment outputs
-runs/
-wandb/
-mlruns/
+# local outputs
+*.log
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db
+~$*
 
-# Temporary files
-tmp/
-temp/
+# generated cloud-training job / downloaded outputs
+build/
+tsr_gpu_results*.zip
