@@ -64,7 +64,7 @@ class Doc:
         # title block
         p = self.d.add_paragraph(); run = p.add_run(stage_label)
         run.bold = True; run.font.size = Pt(20); run.font.color.rgb = NAVY
-        p = self.d.add_paragraph(); run = p.add_run("ML Diploma Graduation Project  |  Deliverable Template v1.0")
+        p = self.d.add_paragraph(); run = p.add_run("DEPI ML Diploma Graduation Project")
         run.font.size = Pt(10.5); run.font.color.rgb = GREY
         self.kv([("Team name", team), ("Project title", TITLE), ("Submission date", date), ("Version", version)])
 
@@ -151,7 +151,7 @@ class Doc:
             r = para.add_run(caption); r.italic = True; r.font.size = Pt(8.5); r.font.color.rgb = GREY
 
     def checklist(self, items: list[str]) -> None:
-        self.h("Before you submit, check that")
+        self.h("Quality checklist (completed by the team)")
         for it in items:
             para = self.d.add_paragraph(); r = para.add_run("☑  " + it); r.font.size = Pt(10)
 

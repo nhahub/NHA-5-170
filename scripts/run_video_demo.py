@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import cv2  # noqa: E402
 
 from tsr.inference import Predictor  # noqa: E402
-from tsr.video import detect_frame, draw, process_video  # noqa: E402
+from tsr.video import detect_frame, draw, process_video, score_against_ground_truth  # noqa: E402
 
 
 def main() -> None:
@@ -28,10 +28,17 @@ def main() -> None:
     args = ap.parse_args()
 
     pred = Predictor(threads=4)
-    stats = process_video(pred, args.src, args.dst, conf_thr=args.conf)
+    frame_dets: list = []
+    stats = process_video(pred, args.src, args.dst, conf_thr=args.conf, record=frame_dets)
     stats.update({"model": pred.info["model_name"], "confidence_threshold": args.conf,
                   "cpu": platform.processor(), "platform": platform.platform(),
                   "note": "Synthetic clip built from GTSRB test images; HSV colour region proposals + classifier."})
+    gt_path = Path(args.src).with_name("demo_ground_truth.json")
+    if gt_path.exists():  # every count below is computed here - nothing is typed by hand
+        score = score_against_ground_truth(frame_dets, json.loads(gt_path.read_text()))
+        stats.update({k: v for k, v in score.items() if k != "per_sign"})
+        stats["per_sign"] = score["per_sign"]
+        stats["computed_by"] = "scripts/run_video_demo.py + tsr.video.score_against_ground_truth"
     (ROOT / "reports" / "video_benchmark.json").write_text(json.dumps(stats, indent=2))
 
     # Save a few annotated stills for the report.

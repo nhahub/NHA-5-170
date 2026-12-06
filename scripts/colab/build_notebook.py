@@ -16,7 +16,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "notebooks" / "train_gpu_colab.ipynb"
-PLAN = [("baseline_cnn", 20), ("resnet18", 12), ("mobilenet_v2", 12)]
+SEEDS = [42, 43, 44, 45, 46]
+# One protocol for every candidate: same max epochs, early-stopping patience, optimiser, schedule,
+# batch size, augmentation, loss and data split. Only the training seed changes between runs.
+RUNS = [("baseline_cnn", []), ("baseline_cnn", ["--no-clahe"]), ("resnet18", []), ("mobilenet_v2", [])]
+EPOCHS, PATIENCE = 20, 5
 
 
 def payload() -> str:
@@ -42,7 +46,8 @@ def main() -> None:
 # Traffic Sign Recognition - GPU training (Google Colab)
 DEPI graduation project NHA-5-170. This notebook is **self-contained**: it unpacks the project's
 `src/tsr` package, downloads the official GTSRB archives, trains the baseline CNN, ResNet-18 and
-MobileNetV2 on the GPU under the same protocol, and downloads `tsr_gpu_results.zip`.
+MobileNetV2 on the GPU under one protocol with 5 seeds each (plus a no-CLAHE ablation of the baseline),
+and downloads `tsr_multiseed_results.zip` (about 1.5-2 hours on a T4).
 
 **Before running:** `Runtime > Change runtime type > T4 GPU`, then `Runtime > Run all`.
 """),
@@ -72,32 +77,49 @@ for name in ['GTSRB_Final_Training_Images.zip', 'GTSRB_Final_Test_Images.zip', '
     (raw / name).unlink(); print('ok', name, f'{time.time() - t:.0f}s')
 """),
         code(f"""
-# Train every model on the GPU (preprocessing cache is built on first use)
-import subprocess, sys
-PLAN = {PLAN!r}
+# Multi-seed study: every model x every seed under ONE protocol (+ the CLAHE ablation of the baseline).
+# Runs are ordered seed by seed, so if the session stops early the finished seeds are still complete.
+import subprocess, sys, json, time
+SEEDS, RUNS, EPOCHS, PATIENCE = {SEEDS!r}, {RUNS!r}, {EPOCHS}, {PATIENCE}
 env = dict(os.environ, PYTHONPATH=str(WORK / 'src'))
-log = open(WORK / 'training_log.txt', 'w')
-for model, epochs in PLAN:
-    cmd = [sys.executable, '-u', '-m', 'tsr.train', '--model', model, '--epochs', str(epochs), '--patience', '5']
-    print('>>>', ' '.join(cmd[3:]), flush=True)
-    p = subprocess.Popen(cmd, cwd=WORK, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    for line in p.stdout:
-        print(line, end='', flush=True); log.write(line); log.flush()
-    print('exit code', p.wait())
+log = open(WORK / 'training_log.txt', 'a')
+t_start = time.time()
+for seed in SEEDS:
+    for model, extra in RUNS:
+        name = model + ('_noclahe' if extra else '')
+        if (WORK / 'reports' / 'runs' / f'{{name}}_seed{{seed}}.json').exists():
+            continue  # already done (cell re-run after an interruption)
+        cmd = [sys.executable, '-u', '-m', 'tsr.train', '--model', model, '--epochs', str(EPOCHS),
+               '--patience', str(PATIENCE), '--seed', str(seed), '--seed-suffix', '--eval-test', *extra]
+        print('>>>', ' '.join(cmd[3:]), f'| elapsed {{(time.time() - t_start) / 60:.0f}} min', flush=True)
+        p = subprocess.Popen(cmd, cwd=WORK, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        for line in p.stdout:
+            if line.startswith('[train] epoch=') and 'epoch=1 ' not in line:
+                log.write(line); continue  # keep the notebook output short; full log in training_log.txt
+            print(line, end='', flush=True); log.write(line); log.flush()
+        print('exit code', p.wait(), flush=True)
 log.close()
+print(f'all runs finished in {{(time.time() - t_start) / 60:.0f}} min')
 """),
         code("""
-# Package the checkpoints + logs and download them
-import shutil
-res = Path('/content/results'); (res / 'models').mkdir(parents=True, exist_ok=True); (res / 'reports').mkdir(exist_ok=True)
-for f in (WORK / 'models').glob('*.pt'): shutil.copy(f, res / 'models' / f.name)
-for f in list((WORK / 'reports').glob('history_*.json')) + [WORK / 'reports' / 'experiments.csv']:
-    if f.exists(): shutil.copy(f, res / 'reports' / f.name)
-shutil.copy(WORK / 'training_log.txt', res / 'reports' / 'training_log.txt')
-shutil.make_archive('/content/tsr_gpu_results', 'zip', res)
-print(open(res / 'reports' / 'experiments.csv').read())
+# Package the run records + the best-validation checkpoint of each model family, then download.
+import shutil, json, glob
+res = Path('/content/results'); shutil.rmtree(res, ignore_errors=True)
+(res / 'models').mkdir(parents=True); (res / 'reports' / 'runs').mkdir(parents=True)
+best = {}
+for f in sorted((WORK / 'reports' / 'runs').glob('*.json')):
+    shutil.copy(f, res / 'reports' / 'runs' / f.name)
+    s = json.loads(f.read_text())['summary']
+    fam = s['model'] + ('' if s['clahe'] else '_noclahe')
+    if fam not in best or s['best_val_macro_f1'] > best[fam]['best_val_macro_f1']:
+        best[fam] = s
+for fam, s in best.items():  # choice made on VALIDATION macro F1 only
+    shutil.copy(WORK / 'models' / f"{s['tag']}.pt", res / 'models' / f'{fam}.pt')
+    print(f"{fam:24s} best-val seed {s['seed']}  val F1 {s['best_val_macro_f1']:.4f}")
+shutil.copy(WORK / 'training_log.txt', res / 'reports' / 'training_log_multiseed.txt')
+shutil.make_archive('/content/tsr_multiseed_results', 'zip', res)
 from google.colab import files
-files.download('/content/tsr_gpu_results.zip')
+files.download('/content/tsr_multiseed_results.zip')
 """),
     ]
     nb = {"cells": cells, "nbformat": 4, "nbformat_minor": 5,

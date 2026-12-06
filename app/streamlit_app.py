@@ -283,7 +283,7 @@ with tab_vid:
     elif VID:
         st.info(f"Reference run on the team laptop: {VID.get('frames')} frames at {VID.get('processing_fps')} FPS · "
                 f"{VID.get('signs_recognised', '-')}/{VID.get('signs_in_clip', '-')} signs recognised, "
-                f"{VID.get('false_labels', 0)} wrong labels.")
+                f"{VID.get('signs_with_wrong_label', 0)} with a wrong label (computed against the clip's ground truth).")
 
 # --------------------------------------------------------------------------- performance
 with tab_perf:
@@ -292,36 +292,59 @@ with tab_perf:
         st.info("Run `python -m tsr.evaluate` to generate the model comparison.")
     else:
         comp = pd.read_csv(comp_path)
+        ablation = comp[comp["model"].str.endswith("_noclahe")]
+        comp = comp[~comp["model"].str.endswith("_noclahe")]
+        has_seeds = "test_acc_mean" in comp.columns
+        n_seeds = SEL.get("seeds", 1)
         k = st.columns(4)
-        k[0].markdown(kpi("Test accuracy", f"{SEL.get('accuracy', 0):.2%}", "official GTSRB test set", True), unsafe_allow_html=True)
-        k[1].markdown(kpi("Macro F1", f"{SEL.get('macro_f1', 0):.4f}", "all 43 classes weighted equally"), unsafe_allow_html=True)
+        acc_txt = (f"{SEL.get('test_acc_mean', SEL.get('accuracy', 0)):.2%}" if has_seeds else f"{SEL.get('accuracy', 0):.2%}")
+        acc_sub = (f"mean of {n_seeds} seeds ± {SEL.get('test_acc_std') or 0:.2%} · official test set" if has_seeds
+                   else "official GTSRB test set")
+        k[0].markdown(kpi("Test accuracy", acc_txt, acc_sub, True), unsafe_allow_html=True)
+        f1_txt = f"{SEL.get('test_macro_f1_mean', SEL.get('macro_f1', 0)):.4f}" if has_seeds else f"{SEL.get('macro_f1', 0):.4f}"
+        k[1].markdown(kpi("Macro F1", f1_txt, f"± {SEL.get('test_macro_f1_std') or 0:.4f} over seeds" if has_seeds
+                          else "all 43 classes weighted equally"), unsafe_allow_html=True)
         k[2].markdown(kpi("CPU latency", f"{SEL.get('latency_ms_mean', 0):.1f} ms",
-                          f"p95 {SEL.get('latency_ms_p95', 0):.0f} ms · target < 100 ms"), unsafe_allow_html=True)
+                          f"raw file → prediction · p95 {SEL.get('latency_ms_p95', 0):.0f} ms · target < 100 ms"), unsafe_allow_html=True)
         k[3].markdown(kpi("Model size", f"{SEL.get('size_mb', 0):.1f} MB", f"{SEL.get('params', 0) / 1e6:.2f} M parameters"),
                       unsafe_allow_html=True)
         st.write("")
-        st.markdown("##### Three architectures, one protocol")
+        st.markdown(f"##### Three architectures, one protocol, {n_seeds} seeds each")
+        def pmf(m, sd, d=4):
+            return f"{m:.{d}f} ± {sd:.{d}f}" if pd.notna(sd) else f"{m:.{d}f}"
         view = pd.DataFrame({
             "Model": [MODEL_LABEL.get(m, m) + ("  ✓ deployed" if m == SEL.get("model") else "") for m in comp["model"]],
             "Input": [f"{s}px" for s in comp["img_size"]], "Parameters (M)": comp["params"] / 1e6,
-            "Accuracy": comp["accuracy"] * 100, "Macro F1": comp["macro_f1"],
+            "Val macro F1 (selection)": [pmf(m, sd) for m, sd in zip(comp.get("val_macro_f1_mean", comp["macro_f1"]), comp.get("val_macro_f1_std", [float("nan")] * len(comp)))],
+            "Test accuracy (%)": [pmf(m * 100, sd * 100, 2) for m, sd in zip(comp.get("test_acc_mean", comp["accuracy"]), comp.get("test_acc_std", [float("nan")] * len(comp)))],
+            "Test macro F1": [pmf(m, sd) for m, sd in zip(comp.get("test_macro_f1_mean", comp["macro_f1"]), comp.get("test_macro_f1_std", [float("nan")] * len(comp)))],
             "CPU latency (ms)": comp["latency_ms_mean"], "Size (MB)": comp["size_mb"]})
         st.dataframe(view, hide_index=True, width="stretch", column_config={
             "Parameters (M)": st.column_config.NumberColumn(format="%.2f"),
-            "Accuracy": st.column_config.ProgressColumn("Accuracy (%)", format="%.2f", min_value=90, max_value=100),
-            "Macro F1": st.column_config.NumberColumn(format="%.4f"),
             "CPU latency (ms)": st.column_config.NumberColumn(format="%.1f"),
             "Size (MB)": st.column_config.NumberColumn(format="%.1f")})
+        st.caption("Mean ± standard deviation over training seeds. The deployed model is chosen on validation macro F1 "
+                   "and latency only; test numbers are reported, never used to choose. Latency: raw file bytes → decode → "
+                   "CLAHE → resize → model on the laptop CPU (2 threads).")
         if SEL.get("selection_rule"):
-            st.caption(f"Selection rule: {SEL['selection_rule']}.")
-        f1, f2, f3, f4 = st.tabs(["Comparison", "Confusion matrix", "Training curves", "Hardest errors"])
-        for t, fig, cap in [(f1, "model_comparison.png", "Macro F1 and CPU latency per model"),
+            st.caption(f"Selection rule: {SEL['selection_rule']}")
+        f1, f2, f3, f4, f5 = st.tabs(["Comparison", "Confusion matrix", "Training curves", "Hardest errors", "Robustness"])
+        for t, fig, cap in [(f1, "model_comparison.png", "Validation / test macro F1 (mean ± std over seeds) and end-to-end CPU latency"),
                             (f2, f"confusion_{SEL.get('model', '')}.png", "Row-normalised confusion matrix of the deployed model"),
                             (f3, "training_curves.png", "Loss and validation macro F1 per epoch (Colab T4 GPU)"),
-                            (f4, "errors_best_model.png", "The deployed model's most confident mistakes")]:
+                            (f4, "errors_best_model.png", "The deployed model's most confident mistakes"),
+                            (f5, "robustness_corruptions.png", "Accuracy under blur, noise and darkening; grey = same CNN trained without CLAHE")]:
             with t:
                 if (FIG / fig).exists():
                     st.image(str(FIG / fig), caption=cap, width="stretch")
+        with f5:
+            if (FIG / "robustness_bins.png").exists():
+                st.image(str(FIG / "robustness_bins.png"), caption="Accuracy by brightness and size of the test image", width="stretch")
+            if len(ablation):
+                a_ = ablation.iloc[0]
+                st.caption(f"CLAHE ablation: the baseline CNN trained without CLAHE reaches "
+                           f"{a_.get('test_acc_mean', a_['accuracy']):.2%} mean test accuracy "
+                           f"(with CLAHE: {SEL.get('test_acc_mean', SEL.get('accuracy', 0)):.2%}).")
         if SEL.get("top_confusions"):
             st.markdown("##### Most frequent confusions")
             st.dataframe(pd.DataFrame([{"True sign": c["true_name"], "Predicted as": c["pred_name"], "Count": c["count"]}
@@ -357,9 +380,9 @@ with tab_about:
              ("Preprocess", "CLAHE contrast enhancement on the luminance channel, resize, normalise — identical for "
                             "training and serving."),
              ("Train & compare", "Custom multi-scale CNN vs. ResNet-18 vs. MobileNetV2, class-weighted loss, trained on a "
-                                 "free Colab T4 GPU; evaluated on the untouched official test set."),
-             ("Serve", "The fastest model within 0.005 macro F1 of the best is deployed behind FastAPI and this "
-                       "Streamlit app; Docker and cloud configs included.")]
+                                 "free Colab T4 GPU with 5 seeds each under one protocol; the untouched official test set is used only for reporting."),
+             ("Serve", "Chosen on validation only: the fastest model within 0.005 mean validation macro F1 of the best "
+                       "is deployed behind FastAPI and this Streamlit app; Docker and cloud configs included.")]
     cols = st.columns(4)
     for i, (col, (title, text)) in enumerate(zip(cols, steps), 1):
         col.markdown(f'<div class="step"><div class="n">{i}</div><h4>{title}</h4><div class="muted">{text}</div></div>',

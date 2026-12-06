@@ -82,7 +82,18 @@ def kpi(slide, x, y, value, label, color=NAVY):
 
 sel, eda, vid = load("selected_model.json"), load("eda_summary.json"), load("video_benchmark.json")
 comp = pd.read_csv(REP / "model_comparison.csv") if (REP / "model_comparison.csv").exists() else pd.DataFrame()
+abl = comp[comp["model"].str.endswith("_noclahe")] if not comp.empty else comp
+comp = comp[~comp["model"].str.endswith("_noclahe")] if not comp.empty else comp
 best = NAMES.get(sel.get("model"), sel.get("model", "-"))
+SEEDS = sel.get("seeds", 1)
+
+
+def pm(m, sd, d=4, pct=False):
+    if pd.isna(m):
+        return "-"
+    if pct:
+        return f"{m:.2%}" + ("" if pd.isna(sd) else f" ± {sd:.2%}")
+    return f"{m:.{d}f}" + ("" if pd.isna(sd) else f" ± {sd:.{d}f}")
 n = 0
 
 # 1 title
@@ -92,7 +103,7 @@ tf = s.shapes.add_textbox(Inches(0.8), Inches(2.0), Inches(11.5), Inches(3.5)).t
 tf.text = "Traffic Sign Recognition System Using Deep Learning"
 tf.paragraphs[0].runs[0].font.size = Pt(40); tf.paragraphs[0].runs[0].font.bold = True; tf.paragraphs[0].runs[0].font.color.rgb = WHITE
 for line, sz in [("GTSRB · PyTorch · FastAPI · Streamlit", 22), ("Traffic Vision Team (NHA-5-170) — DEPI ML Diploma Graduation Project", 18),
-                 ("Abanoub · Moussa · Mohamed Ibrahim · Peter", 18), ("4 December 2026", 16)]:
+                 ("Abanoub · Moussa · Mohamed Ibrahim · Peter", 18), ("4 December 2026  ·  revised 5 December 2026", 16)]:
     p = tf.add_paragraph(); p.text = line; p.space_before = Pt(12)
     p.runs[0].font.size = Pt(sz); p.runs[0].font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
 
@@ -127,7 +138,7 @@ bullets(s, ["Validation = 20% of tracks per class (no frame of a track on both s
 pic(s, FIG / "split_distribution.png", 6.8, 1.6, w=6.2)
 
 # 5 models
-s = prs.slides.add_slide(BLANK); n += 1; bar(s, "Models Compared (same protocol)", n)
+s = prs.slides.add_slide(BLANK); n += 1; bar(s, f"Models Compared — one protocol, {SEEDS} seeds each", n)
 table(s, ["Model", "Input", "Idea", "Params"],
       [[NAMES.get(r.model, r.model), f"{int(r.img_size)} px", {"baseline_cnn": "Multi-scale custom CNN", "resnet18": "ImageNet transfer, fine-tuned",
                                                                   "mobilenet_v2": "Lightweight transfer"}.get(r.model, ""), f"{int(r.params):,}"]
@@ -135,15 +146,30 @@ table(s, ["Model", "Input", "Idea", "Params"],
 pic(s, DIA / "baseline_cnn.png", 0.8, 3.8, w=11.7)
 
 # 6 results
-s = prs.slides.add_slide(BLANK); n += 1; bar(s, "Results — Official Test Set (12,630 images)", n)
+s = prs.slides.add_slide(BLANK); n += 1; bar(s, f"Results — mean ± std over {SEEDS} seeds", n)
 if not comp.empty:
-    table(s, ["Model", "Accuracy", "Macro F1", "Latency (ms)", "Size (MB)"],
-          [[NAMES.get(r.model, r.model), f"{r.accuracy:.2%}", f"{r.macro_f1:.4f}", f"{r.latency_ms_mean:.1f}", r.size_mb]
-           for r in comp.itertuples()], 0.6, 1.4, 7.0, size=15)
-pic(s, FIG / "model_comparison.png", 0.6, 3.35, w=7.4)
-kpi(s, 9.4, 1.4, f"{sel.get('accuracy', 0):.2%}", f"{best} accuracy")
-kpi(s, 9.4, 3.1, f"{sel.get('macro_f1', 0):.3f}", "macro F1", ORANGE)
-kpi(s, 9.4, 4.8, f"{sel.get('latency_ms_mean', 0):.1f} ms", "CPU latency / image")
+    table(s, ["Model", "Val macro F1 (selects)", "Test accuracy", "Test macro F1", "Latency ms", "MB"],
+          [[NAMES.get(r.model, r.model), pm(r.val_macro_f1_mean, r.val_macro_f1_std), pm(r.test_acc_mean, r.test_acc_std, pct=True),
+            pm(r.test_macro_f1_mean, r.test_macro_f1_std), f"{r.latency_ms_mean:.1f}", r.size_mb]
+           for r in comp.itertuples()], 0.4, 1.3, 8.6, size=12)
+pic(s, FIG / "model_comparison.png", 0.4, 3.5, w=8.6)
+kpi(s, 9.6, 1.3, f"{sel.get('test_acc_mean', sel.get('accuracy', 0)):.2%}", f"{best} test accuracy")
+kpi(s, 9.6, 3.0, f"{sel.get('test_macro_f1_mean', sel.get('macro_f1', 0)):.3f}", "test macro F1", ORANGE)
+kpi(s, 9.6, 4.7, f"{sel.get('latency_ms_mean', 0):.1f} ms", "raw file → prediction (CPU)")
+tf = s.shapes.add_textbox(Inches(9.4), Inches(6.35), Inches(3.8), Inches(0.9)).text_frame; tf.word_wrap = True
+tf.text = "Chosen on VALIDATION F1 + latency; test set used only to report."
+tf.paragraphs[0].runs[0].font.size = Pt(11); tf.paragraphs[0].runs[0].font.color.rgb = GREY
+
+# 6b robustness + ablation
+s = prs.slides.add_slide(BLANK); n += 1; bar(s, "Robustness & CLAHE Ablation", n)
+pic(s, FIG / "robustness_corruptions.png", 0.4, 1.2, w=12.5)
+pic(s, FIG / "robustness_bins.png", 0.4, 4.35, w=8.2)
+if len(abl):
+    a_ = abl.iloc[0]
+    bullets(s, ["CLAHE ablation (same protocol & seeds):",
+                f"  with CLAHE {sel.get('test_acc_mean', sel.get('accuracy', 0)):.2%}",
+                f"  without {a_.get('test_acc_mean', a_['accuracy']):.2%}",
+                "Blur and noise hurt most;", "small images are hardest"], x=8.8, y=4.4, w=4.4, size=13)
 
 # 7 errors
 s = prs.slides.add_slide(BLANK); n += 1; bar(s, "Error Analysis", n)
@@ -159,7 +185,8 @@ pic(s, DIA / "architecture.png", 0.9, 1.15, h=6.0)
 s = prs.slides.add_slide(BLANK); n += 1; bar(s, "Live Demo — API, UI & Recorded Video", n)
 bullets(s, ["FastAPI: /predict, /predict/batch, /health, /model-info, /classes",
             "Streamlit: image · video · model tabs",
-            f"Video: {vid.get('frames', '-')} frames, {vid.get('detections', '-')} labelled boxes, {vid.get('processing_fps', '-')} FPS",
+            f"Video: {vid.get('frames', '-')} frames, {vid.get('processing_fps', '-')} FPS",
+            f"{vid.get('signs_recognised', '-')}/{vid.get('signs_in_clip', '-')} signs recognised, {vid.get('signs_with_wrong_label', '-')} wrong — computed vs. ground truth",
             "HSV region proposals → crop → classify (feasibility only)"], w=5.6, size=16)
 pic(s, FIG / "video_frame_1.png", 6.4, 1.3, w=6.5)
 pic(s, FIG / "video_frame_2.png", 6.4, 4.3, w=4.6)
@@ -177,8 +204,21 @@ except Exception:  # noqa: BLE001
 bullets(s, [auto, "Unit: preprocessing, models, split, class weights",
             "Data integrity: 39,209 images, 0 track overlap",
             "API end-to-end: valid image, 400 / 413 / 415 / 422 errors, batch, latency < 100 ms",
+            "Selection uses validation only (TC-22); video counts computed vs. ground truth (TC-21)",
             f"Manual system tests: {sum(m['status'] == 'PASS' for m in mt)}/{len(mt)} passed",
             "GitHub Actions CI runs the suite on every push"], w=12, size=18)
+
+# 10b corrections after review
+s = prs.slides.add_slide(BLANK); n += 1; bar(s, "What We Corrected After Review", n)
+table(s, ["Issue in v1", "Fix in v2"], [
+    ["Model chosen with TEST macro F1; rule changed after the test run", "Selection on mean VALIDATION F1 + latency; test only reported"],
+    ["CNN 20 epochs vs transfer models 12", "Same budget for all: max 20 epochs, patience 5"],
+    ["One seed; 1-image difference", f"{SEEDS} seeds per model, mean ± std"],
+    ["Latency on preprocessed arrays", "Measured from raw file bytes; preprocessing timed separately"],
+    ["No robustness tests", "Brightness/size bins, blur/noise/darkening, CLAHE ablation"],
+    ["Video counts typed by hand", "Ground truth saved; counts computed by script + test"],
+    ["Docs: assistant citation tokens, template text, e-mails, wrong RF figure", "Proposal, S1, S2 v2; S3/S4 history notes"],
+], 0.5, 1.3, 12.3, size=13)
 
 # 11 limitations
 s = prs.slides.add_slide(BLANK); n += 1; bar(s, "Limitations & Future Work", n)
@@ -197,7 +237,7 @@ table(s, ["Member", "Role", "Contribution"], [
 tf = s.shapes.add_textbox(Inches(0.6), Inches(4.4), Inches(12), Inches(1.5)).text_frame
 tf.text = "Questions?"; tf.paragraphs[0].runs[0].font.size = Pt(36); tf.paragraphs[0].runs[0].font.bold = True
 tf.paragraphs[0].runs[0].font.color.rgb = NAVY
-p = tf.add_paragraph(); p.text = "github.com/nhahub/NHA-5-170"; p.runs[0].font.size = Pt(18); p.runs[0].font.color.rgb = GREY
+p = tf.add_paragraph(); p.text = "github.com/mohamediibrahim234/Traffic-Sign-Recognition-System  ·  traffic-sign-recognition-depi.streamlit.app"; p.runs[0].font.size = Pt(18); p.runs[0].font.color.rgb = GREY
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 prs.save(OUT)

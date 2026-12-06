@@ -1,106 +1,117 @@
 {
   "model": "resnet18",
+  "architecture": "resnet18",
+  "clahe": true,
   "img_size": 64,
   "params": 11198571,
   "size_mb": 44.87,
+  "seed": 45,
   "test_samples": 12630,
-  "accuracy": 0.9937450514647664,
-  "macro_precision": 0.9926732653837758,
-  "macro_recall": 0.9930086076713983,
-  "macro_f1": 0.9927418782915027,
-  "weighted_f1": 0.9937346841124959,
+  "accuracy": 0.9947743467933492,
+  "test_errors": 66,
+  "macro_precision": 0.9919221829937457,
+  "macro_recall": 0.9939987892682535,
+  "macro_f1": 0.9928337680428898,
+  "weighted_f1": 0.9947786724590243,
   "worst_classes": [
     {
-      "class_id": 22,
-      "class_name": "Bumpy road",
-      "f1-score": 0.961038961038961,
-      "support": 120.0
+      "class_id": 21,
+      "class_name": "Double curve",
+      "f1-score": 0.9473684210526315,
+      "support": 90.0
+    },
+    {
+      "class_id": 30,
+      "class_name": "Beware of ice/snow",
+      "f1-score": 0.9659863945578231,
+      "support": 150.0
+    },
+    {
+      "class_id": 6,
+      "class_name": "End of speed limit (80km/h)",
+      "f1-score": 0.9690721649484536,
+      "support": 150.0
     },
     {
       "class_id": 40,
       "class_name": "Roundabout mandatory",
-      "f1-score": 0.9714285714285714,
+      "f1-score": 0.9775280898876404,
       "support": 90.0
     },
     {
-      "class_id": 5,
-      "class_name": "Speed limit (80km/h)",
-      "f1-score": 0.9771112865035517,
-      "support": 630.0
-    },
-    {
-      "class_id": 26,
-      "class_name": "Traffic signals",
+      "class_id": 42,
+      "class_name": "End of no passing by vehicles over 3.5 t",
       "f1-score": 0.9782608695652174,
-      "support": 180.0
-    },
-    {
-      "class_id": 3,
-      "class_name": "Speed limit (60km/h)",
-      "f1-score": 0.9853438556933484,
-      "support": 450.0
+      "support": 90.0
     }
   ],
   "top_confusions": [
     {
+      "true": 18,
+      "pred": 21,
+      "count": 8,
+      "true_name": "General caution",
+      "pred_name": "Double curve"
+    },
+    {
       "true": 3,
       "pred": 5,
-      "count": 13,
+      "count": 6,
       "true_name": "Speed limit (60km/h)",
       "pred_name": "Speed limit (80km/h)"
     },
     {
-      "true": 18,
-      "pred": 26,
-      "count": 8,
-      "true_name": "General caution",
-      "pred_name": "Traffic signals"
-    },
-    {
-      "true": 5,
-      "pred": 2,
-      "count": 7,
-      "true_name": "Speed limit (80km/h)",
-      "pred_name": "Speed limit (50km/h)"
-    },
-    {
-      "true": 22,
-      "pred": 25,
-      "count": 7,
-      "true_name": "Bumpy road",
-      "pred_name": "Road work"
-    },
-    {
-      "true": 5,
-      "pred": 7,
-      "count": 4,
-      "true_name": "Speed limit (80km/h)",
-      "pred_name": "Speed limit (100km/h)"
-    },
-    {
-      "true": 17,
-      "pred": 14,
-      "count": 4,
-      "true_name": "No entry",
-      "pred_name": "Stop"
-    },
-    {
       "true": 8,
       "pred": 5,
-      "count": 3,
+      "count": 4,
       "true_name": "Speed limit (120km/h)",
       "pred_name": "Speed limit (80km/h)"
     },
     {
+      "true": 6,
+      "pred": 5,
+      "count": 4,
+      "true_name": "End of speed limit (80km/h)",
+      "pred_name": "Speed limit (80km/h)"
+    },
+    {
+      "true": 6,
+      "pred": 42,
+      "count": 4,
+      "true_name": "End of speed limit (80km/h)",
+      "pred_name": "End of no passing by vehicles over 3.5 t"
+    },
+    {
+      "true": 4,
+      "pred": 7,
+      "count": 3,
+      "true_name": "Speed limit (70km/h)",
+      "pred_name": "Speed limit (100km/h)"
+    },
+    {
+      "true": 30,
+      "pred": 25,
+      "count": 3,
+      "true_name": "Beware of ice/snow",
+      "pred_name": "Road work"
+    },
+    {
       "true": 22,
-      "pred": 20,
+      "pred": 25,
       "count": 2,
       "true_name": "Bumpy road",
-      "pred_name": "Dangerous curve to the right"
+      "pred_name": "Road work"
     }
   ],
-  "best_epoch": 12,
-  "val_macro_f1": 0.983650494588671,
-  "latency_ms_mean": 83.83659743286,
-  "latency_ms_p95": 92.1088499831967
+  "best_epoch": 20,
+  "val_macro_f1": 0.9929137579487981,
+  "val_acc": 0.993358027845191,
+  "latency_ms_mean": 26.02260966707642,
+  "latency_ms_p95": 33.18137500900776,
+  "preprocess_ms_mean": 1.6421656721892457,
+  "preprocess_ms_p95": 2.09219508105889,
+  "model_ms_mean": 24.380443994887173,
+  "latency_images": 300,
+  "latency_threads": 2,
+  "latency_scope": "raw file bytes -> decode -> CLAHE -> resize -> normalise -> forward pass"
 }

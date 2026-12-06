@@ -168,10 +168,10 @@
 
   <!-- KPIs -->
   <div class="section kpis">
-    <div class="kpi" style="--c:var(--amber)"><div class="num">99.37%</div><div class="t">Test accuracy</div><div class="d">official test set · 12,630 images</div></div>
-    <div class="kpi" style="--c:var(--blue)"><div class="num">0.992</div><div class="t">Macro F1</div><div class="d">all 43 classes weighted equally</div></div>
-    <div class="kpi" style="--c:var(--green)"><div class="num">27 ms</div><div class="t">Per image on CPU</div><div class="d">p95 31 ms · target &lt; 100 ms</div></div>
-    <div class="kpi" style="--c:var(--cyan)"><div class="num">11.9</div><div class="t">FPS on video</div><div class="d">640×360 · target ≥ 10 FPS</div></div>
+    <div class="kpi" style="--c:var(--amber)"><div class="num">99.36%</div><div class="t">Test accuracy</div><div class="d">mean of 5 seeds · 12,630 test images</div></div>
+    <div class="kpi" style="--c:var(--blue)"><div class="num">0.992</div><div class="t">Macro F1</div><div class="d">± 0.0036 over seeds</div></div>
+    <div class="kpi" style="--c:var(--green)"><div class="num">4 ms</div><div class="t">Per image on CPU</div><div class="d">raw file → label · p95 5 ms</div></div>
+    <div class="kpi" style="--c:var(--cyan)"><div class="num">85.8</div><div class="t">FPS on video</div><div class="d">640×360 · target ≥ 10 FPS</div></div>
     <div class="kpi" style="--c:var(--violet)"><div class="num">4.3 MB</div><div class="t">Deployed model</div><div class="d">1.08 M parameters</div></div>
   </div>
 
@@ -185,10 +185,10 @@
           recognizer that is <b style="color:#fff">accurate on every sign type</b>, fast enough for real time, and
           small enough to run without a GPU.</p>
         <div class="goals">
-          <div class="goal"><span class="tick">✓</span><span>Accuracy <b>≥ 95%</b> → achieved <b>99.37%</b></span></div>
-          <div class="goal"><span class="tick">✓</span><span>Macro F1 <b>≥ 0.90</b> → achieved <b>0.9915</b></span></div>
-          <div class="goal"><span class="tick">✓</span><span>CPU latency <b>&lt; 100 ms</b> → achieved <b>27 ms</b></span></div>
-          <div class="goal"><span class="tick">✓</span><span>Video <b>≥ 10 FPS</b> → achieved <b>11.9 FPS</b></span></div>
+          <div class="goal"><span class="tick">✓</span><span>Accuracy <b>≥ 95%</b> → achieved <b>99.36%</b></span></div>
+          <div class="goal"><span class="tick">✓</span><span>Macro F1 <b>≥ 0.90</b> → achieved <b>0.9922</b></span></div>
+          <div class="goal"><span class="tick">✓</span><span>CPU latency <b>&lt; 100 ms</b> → achieved <b>4 ms</b></span></div>
+          <div class="goal"><span class="tick">✓</span><span>Video <b>≥ 10 FPS</b> → achieved <b>85.8 FPS</b></span></div>
         </div>
       </div>
       <div class="card">
@@ -219,40 +219,41 @@
     <div class="pipe">
       <div class="step" style="--c:var(--amber)"><div class="ic">🗂️</div><h4>Data</h4><p>Official archives · leakage-safe split by whole sign tracks (80/20)</p></div>
       <div class="step" style="--c:var(--cyan)"><div class="ic">✨</div><h4>Preprocess</h4><p>CLAHE contrast boost → resize → normalise, shared by training &amp; serving</p></div>
-      <div class="step" style="--c:var(--blue)"><div class="ic">🧠</div><h4>Train</h4><p>3 CNNs · Colab T4 GPU · ~11.5 min total · augmentation + class weights</p></div>
+      <div class="step" style="--c:var(--blue)"><div class="ic">🧠</div><h4>Train</h4><p>3 CNNs · Colab T4 GPU · 5 seeds per model · augmentation + class weights</p></div>
       <div class="step" style="--c:var(--violet)"><div class="ic">📊</div><h4>Evaluate</h4><p>Accuracy, macro F1, confusion matrix, CPU latency on 12,630 test images</p></div>
-      <div class="step" style="--c:var(--green)"><div class="ic">🏆</div><h4>Select</h4><p>Fastest model within 0.005 F1 of the best and under the latency budget</p></div>
+      <div class="step" style="--c:var(--green)"><div class="ic">🏆</div><h4>Select</h4><p>Chosen on validation F1 over 5 seeds + latency; test set only reports</p></div>
       <div class="step" style="--c:var(--red)"><div class="ic">🚀</div><h4>Deploy</h4><p>FastAPI service + Streamlit web app + video demo · Docker &amp; CI</p></div>
     </div>
   </div>
 
   <!-- models -->
   <div class="section">
-    <div class="label"><span class="n">3</span>Three models, one protocol</div>
+    <div class="label"><span class="n">3</span>Three models, one protocol, 5 seeds each</div>
     <div class="models">
       <div class="card model">
-        <h3>ResNet-18</h3><div class="meta">Transfer learning · 64 px · 11.2 M params · 44.9 MB</div>
-        <div class="metric"><div class="row"><span>Accuracy</span><b>99.37%</b></div><div class="bar"><i style="width:87.4%;--c:var(--blue)"></i></div></div>
-        <div class="metric"><div class="row"><span>Macro F1</span><b>0.9927</b></div><div class="bar"><i style="width:85.4%;--c:var(--blue)"></i></div></div>
-        <div class="metric"><div class="row"><span>CPU latency (budget 100 ms)</span><b>83.8 ms</b></div><div class="bar budget"><i style="width:83.8%;--c:#fb923c"></i></div></div>
+        
+        <h3>ResNet-18</h3><div class="meta">Transfer learning · 64 px · 11.20 M params · 44.9 MB</div>
+        <div class="metric"><div class="row"><span>Test accuracy</span><b>98.43% <small style='color:var(--muted)'>± 1.50%</small></b></div><div class="bar"><i style="width:68.6%;--c:var(--blue)"></i></div></div>
+        <div class="metric"><div class="row"><span>Test macro F1</span><b>0.9808 <small style='color:var(--muted)'>± 0.0175</small></b></div><div class="bar"><i style="width:61.5%;--c:var(--blue)"></i></div></div>
+        <div class="metric"><div class="row"><span>E2E CPU latency (budget 100 ms)</span><b>26.0 ms</b></div><div class="bar budget"><i style="width:26.0%;--c:var(--green)"></i></div></div>
       </div>
       <div class="card model win">
         <span class="ribbon">★ DEPLOYED</span>
         <h3>Baseline CNN</h3><div class="meta">Custom CNN · 48 px · 1.08 M params · 4.3 MB</div>
-        <div class="metric"><div class="row"><span>Accuracy</span><b>99.37%</b></div><div class="bar"><i style="width:87.4%;--c:var(--amber)"></i></div></div>
-        <div class="metric"><div class="row"><span>Macro F1</span><b>0.9915</b></div><div class="bar"><i style="width:83%;--c:var(--amber)"></i></div></div>
-        <div class="metric"><div class="row"><span>CPU latency (budget 100 ms)</span><b>27.4 ms</b></div><div class="bar budget"><i style="width:27.4%;--c:var(--green)"></i></div></div>
+        <div class="metric"><div class="row"><span>Test accuracy</span><b>99.36% <small style='color:var(--muted)'>± 0.28%</small></b></div><div class="bar"><i style="width:87.2%;--c:var(--amber)"></i></div></div>
+        <div class="metric"><div class="row"><span>Test macro F1</span><b>0.9922 <small style='color:var(--muted)'>± 0.0036</small></b></div><div class="bar"><i style="width:84.4%;--c:var(--amber)"></i></div></div>
+        <div class="metric"><div class="row"><span>E2E CPU latency (budget 100 ms)</span><b>3.8 ms</b></div><div class="bar budget"><i style="width:3.8%;--c:var(--green)"></i></div></div>
       </div>
       <div class="card model">
+        
         <h3>MobileNetV2</h3><div class="meta">Transfer learning · 64 px · 2.28 M params · 9.3 MB</div>
-        <div class="metric"><div class="row"><span>Accuracy</span><b>98.35%</b></div><div class="bar"><i style="width:67%;--c:var(--blue)"></i></div></div>
-        <div class="metric"><div class="row"><span>Macro F1</span><b>0.9778</b></div><div class="bar"><i style="width:55.6%;--c:var(--blue)"></i></div></div>
-        <div class="metric"><div class="row"><span>CPU latency (budget 100 ms)</span><b>78.3 ms</b></div><div class="bar budget"><i style="width:78.3%;--c:#fb923c"></i></div></div>
+        <div class="metric"><div class="row"><span>Test accuracy</span><b>98.66% <small style='color:var(--muted)'>± 0.19%</small></b></div><div class="bar"><i style="width:73.2%;--c:var(--blue)"></i></div></div>
+        <div class="metric"><div class="row"><span>Test macro F1</span><b>0.9827 <small style='color:var(--muted)'>± 0.0019</small></b></div><div class="bar"><i style="width:65.4%;--c:var(--blue)"></i></div></div>
+        <div class="metric"><div class="row"><span>E2E CPU latency (budget 100 ms)</span><b>10.2 ms</b></div><div class="bar budget"><i style="width:10.2%;--c:var(--green)"></i></div></div>
       </div>
     </div>
-    <div class="rule"><span style="font-size:30px">⚖️</span><span><b>Why the small model wins:</b> it matches ResNet-18 within <b>0.0012</b> macro F1 while being
-      <b>~3× faster</b> and <b>~10× smaller</b> — the best trade-off for real-time use on a normal laptop CPU.
-      <span style="color:var(--muted)">(Accuracy / F1 bars start at 95%.)</span></span></div>
+    <div class="rule"><span style="font-size:30px">⚖️</span><span><b>Why the small model wins:</b> it was chosen on <b>validation</b> results only. Over 5 seeds it has the <b>highest mean validation macro F1</b> (0.9947 vs ResNet-18 0.9821), while it is <b>~7× faster</b> and <b>~10× smaller</b> — the best trade-off for a normal laptop CPU.
+      <span style="color:var(--muted)">(Mean ± std over 5 seeds; accuracy / F1 bars start at 95%.)</span></span></div>
   </div>
 
   <!-- video + deployment -->
@@ -266,9 +267,9 @@
           <img src="../../reports/figures/video_frame_1.png"><img src="../../reports/figures/video_frame_2.png"><img src="../../reports/figures/video_frame_3.png">
         </div>
         <div class="vstats">
-          <div class="stat"><div class="num" style="color:var(--cyan)">11.9</div><div class="d">frames per second</div></div>
-          <div class="stat"><div class="num" style="color:var(--green)">14 / 21</div><div class="d">signs recognised</div></div>
-          <div class="stat"><div class="num" style="color:var(--amber)">0</div><div class="d">wrong labels</div></div>
+          <div class="stat"><div class="num" style="color:var(--cyan)">85.8</div><div class="d">frames per second</div></div>
+          <div class="stat"><div class="num" style="color:var(--green)">11 / 21</div><div class="d">signs recognised (scored vs. ground truth)</div></div>
+          <div class="stat"><div class="num" style="color:var(--amber)">0</div><div class="d">signs with a wrong label</div></div>
         </div>
       </div>
       <div class="card">
@@ -296,15 +297,15 @@
     <div class="three">
       <div class="card" style="text-align:center">
         <h3>Quality checks</h3>
-        <div class="ring"><div><span class="num">31/31</span><small>tests passed</small></div></div>
-        <p><b style="color:#fff">24</b> automated tests (unit, data, API, latency, video — re-run by CI on every push) +
+        <div class="ring"><div><span class="num">36/36</span><small>tests passed</small></div></div>
+        <p><b style="color:#fff">29</b> automated tests (unit, data, API, latency, video, selection — re-run by CI on every push) +
           <b style="color:#fff">7</b> manual system tests, all passing.</p>
       </div>
       <div class="card">
         <h3>Hardest confusions</h3>
-        <div class="conf"><img src="../../app/samples/class_22.png"><span class="ar">→</span><img src="../../app/samples/class_25.png"><p><b>Bumpy road → Road work</b><br>11 of 12,630 · similar red triangles</p></div>
-        <div class="conf"><img src="../../app/samples/class_03.png"><span class="ar">→</span><img src="../../app/samples/class_05.png"><p><b>60 km/h → 80 km/h</b><br>10 · “6” and “8” look alike when blurred</p></div>
-        <div class="conf"><img src="../../app/samples/class_18.png"><span class="ar">→</span><img src="../../app/samples/class_21.png"><p><b>General caution → Double curve</b><br>5 · thin symbols at low resolution</p></div>
+        <div class="conf"><img src="../../app/samples/class_22.png"><span class="ar">→</span><img src="../../app/samples/class_25.png"><p><b>Bumpy road → Road work</b><br>14 of 12,630 test images</p></div>
+        <div class="conf"><img src="../../app/samples/class_08.png"><span class="ar">→</span><img src="../../app/samples/class_05.png"><p><b>Speed limit (120km/h) → Speed limit (80km/h)</b><br>13 of 12,630 test images</p></div>
+        <div class="conf"><img src="../../app/samples/class_03.png"><span class="ar">→</span><img src="../../app/samples/class_05.png"><p><b>Speed limit (60km/h) → Speed limit (80km/h)</b><br>8 of 12,630 test images</p></div>
       </div>
       <div class="card">
         <h3>Limits &amp; future work</h3>

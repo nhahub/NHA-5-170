@@ -20,6 +20,7 @@ class Predictor:
         torch.set_num_threads(threads)
         self.model, self.meta = load_checkpoint(path)
         self.img_size: int = self.meta["img_size"]
+        self.clahe: bool = self.meta.get("clahe", True)
         self.class_names: list[str] = self.meta["class_names"]
         self.model_path = path
 
@@ -37,7 +38,7 @@ class Predictor:
         if not images_rgb:
             return []
         t0 = time.perf_counter()
-        batch = np.stack([preprocess_array(im, self.img_size) for im in images_rgb])
+        batch = np.stack([preprocess_array(im, self.img_size, self.clahe) for im in images_rgb])
         probs = torch.softmax(self.model(to_tensor(batch)), dim=1).numpy()
         latency = (time.perf_counter() - t0) * 1000 / len(images_rgb)
         out = []

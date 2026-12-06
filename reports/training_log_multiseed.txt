@@ -1,0 +1,429 @@
+[data] preprocessing 39209 train + 12630 test images at 48px ...
+[train] model=baseline_cnn params=1,075,915 img=48 train=31380 val=7829 lr=0.002 epochs=20 seed=42 clahe=True tag=baseline_cnn_s42 device=cuda
+[train] epoch=1 train_loss=3.3253 train_acc=0.1363 val_loss=2.4990 val_acc=0.4141 val_macro_f1=0.3559 epoch_seconds=15.3000
+[train] epoch=2 train_loss=1.8855 train_acc=0.5570 val_loss=1.5837 val_acc=0.7820 val_macro_f1=0.7965 epoch_seconds=11.5000
+[train] epoch=3 train_loss=1.2287 train_acc=0.8104 val_loss=1.2788 val_acc=0.8737 val_macro_f1=0.8557 epoch_seconds=11.3000
+[train] epoch=4 train_loss=0.9853 train_acc=0.9139 val_loss=1.1028 val_acc=0.9388 val_macro_f1=0.9323 epoch_seconds=11.3000
+[train] epoch=5 train_loss=0.8619 train_acc=0.9580 val_loss=0.9510 val_acc=0.9842 val_macro_f1=0.9805 epoch_seconds=11.2000
+[train] epoch=6 train_loss=0.8082 train_acc=0.9732 val_loss=0.9317 val_acc=0.9788 val_macro_f1=0.9786 epoch_seconds=10.7000
+[train] epoch=7 train_loss=0.7693 train_acc=0.9808 val_loss=0.9181 val_acc=0.9838 val_macro_f1=0.9818 epoch_seconds=10.4000
+[train] epoch=8 train_loss=0.7461 train_acc=0.9870 val_loss=0.8678 val_acc=0.9908 val_macro_f1=0.9908 epoch_seconds=11.2000
+[train] epoch=9 train_loss=0.7249 train_acc=0.9902 val_loss=0.8534 val_acc=0.9939 val_macro_f1=0.9931 epoch_seconds=11.2000
+[train] epoch=10 train_loss=0.7158 train_acc=0.9921 val_loss=0.8680 val_acc=0.9908 val_macro_f1=0.9916 epoch_seconds=11.1000
+[train] epoch=11 train_loss=0.7056 train_acc=0.9927 val_loss=0.8527 val_acc=0.9927 val_macro_f1=0.9915 epoch_seconds=11.2000
+[train] epoch=12 train_loss=0.6969 train_acc=0.9943 val_loss=0.8399 val_acc=0.9955 val_macro_f1=0.9948 epoch_seconds=10.9000
+[train] epoch=13 train_loss=0.6885 train_acc=0.9953 val_loss=0.8384 val_acc=0.9964 val_macro_f1=0.9959 epoch_seconds=10.8000
+[train] epoch=14 train_loss=0.6844 train_acc=0.9957 val_loss=0.8277 val_acc=0.9963 val_macro_f1=0.9966 epoch_seconds=11.6000
+[train] epoch=15 train_loss=0.6772 train_acc=0.9971 val_loss=0.8236 val_acc=0.9962 val_macro_f1=0.9945 epoch_seconds=11.4000
+[train] epoch=16 train_loss=0.6742 train_acc=0.9972 val_loss=0.8196 val_acc=0.9977 val_macro_f1=0.9966 epoch_seconds=11.5000
+[train] epoch=17 train_loss=0.6696 train_acc=0.9981 val_loss=0.8227 val_acc=0.9962 val_macro_f1=0.9954 epoch_seconds=11.5000
+[train] epoch=18 train_loss=0.6670 train_acc=0.9984 val_loss=0.8197 val_acc=0.9973 val_macro_f1=0.9960 epoch_seconds=11.4000
+[train] epoch=19 train_loss=0.6664 train_acc=0.9980 val_loss=0.8193 val_acc=0.9977 val_macro_f1=0.9971 epoch_seconds=11.0000
+[train] epoch=20 train_loss=0.6662 train_acc=0.9981 val_loss=0.8194 val_acc=0.9976 val_macro_f1=0.9966 epoch_seconds=10.8000
+[train] done: {'tag': 'baseline_cnn_s42', 'model': 'baseline_cnn', 'clahe': True, 'img_size': 48, 'params': 1075915, 'lr': 0.002, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 20, 'best_epoch': 19, 'best_val_macro_f1': 0.9970638618018497, 'train_minutes': 3.79, 'seed': 42, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T20:33:52', 'checkpoint': 'baseline_cnn_s42.pt', 'best_val_acc': 0.9977008557925661, 'test_acc': 0.9935075217735551, 'test_macro_f1': 0.9913073590196043}
+[data] preprocessing 39209 train + 12630 test images at 48px ...
+[train] model=baseline_cnn params=1,075,915 img=48 train=31380 val=7829 lr=0.002 epochs=20 seed=42 clahe=False tag=baseline_cnn_noclahe_s42 device=cuda
+[train] epoch=1 train_loss=3.3960 train_acc=0.1174 val_loss=2.7408 val_acc=0.3699 val_macro_f1=0.2771 epoch_seconds=12.8000
+[train] epoch=2 train_loss=2.0770 train_acc=0.4839 val_loss=1.8329 val_acc=0.6691 val_macro_f1=0.6904 epoch_seconds=10.8000
+[train] epoch=3 train_loss=1.3815 train_acc=0.7422 val_loss=1.3807 val_acc=0.8402 val_macro_f1=0.8340 epoch_seconds=11.4000
+[train] epoch=4 train_loss=1.0918 train_acc=0.8687 val_loss=1.0836 val_acc=0.9544 val_macro_f1=0.9442 epoch_seconds=11.3000
+[train] epoch=5 train_loss=0.9326 train_acc=0.9316 val_loss=1.0060 val_acc=0.9673 val_macro_f1=0.9627 epoch_seconds=11.3000
+[train] epoch=6 train_loss=0.8546 train_acc=0.9566 val_loss=0.9533 val_acc=0.9748 val_macro_f1=0.9692 epoch_seconds=11.3000
+[train] epoch=7 train_loss=0.8095 train_acc=0.9692 val_loss=1.0088 val_acc=0.9673 val_macro_f1=0.9556 epoch_seconds=11.2000
+[train] epoch=8 train_loss=0.7782 train_acc=0.9770 val_loss=0.9176 val_acc=0.9788 val_macro_f1=0.9635 epoch_seconds=10.5000
+[train] epoch=9 train_loss=0.7528 train_acc=0.9821 val_loss=0.8943 val_acc=0.9888 val_macro_f1=0.9841 epoch_seconds=10.8000
+[train] epoch=10 train_loss=0.7389 train_acc=0.9860 val_loss=0.8972 val_acc=0.9858 val_macro_f1=0.9830 epoch_seconds=11.2000
+[train] epoch=11 train_loss=0.7331 train_acc=0.9867 val_loss=0.8701 val_acc=0.9886 val_macro_f1=0.9839 epoch_seconds=11.2000
+[train] epoch=12 train_loss=0.7165 train_acc=0.9910 val_loss=0.8641 val_acc=0.9905 val_macro_f1=0.9866 epoch_seconds=11.3000
+[train] epoch=13 train_loss=0.7071 train_acc=0.9924 val_loss=0.8498 val_acc=0.9953 val_macro_f1=0.9921 epoch_seconds=11.1000
+[train] epoch=14 train_loss=0.6989 train_acc=0.9928 val_loss=0.8540 val_acc=0.9932 val_macro_f1=0.9893 epoch_seconds=11.0000
+[train] epoch=15 train_loss=0.6927 train_acc=0.9947 val_loss=0.8443 val_acc=0.9959 val_macro_f1=0.9939 epoch_seconds=10.4000
+[train] epoch=16 train_loss=0.6868 train_acc=0.9956 val_loss=0.8428 val_acc=0.9957 val_macro_f1=0.9931 epoch_seconds=11.3000
+[train] epoch=17 train_loss=0.6824 train_acc=0.9958 val_loss=0.8416 val_acc=0.9946 val_macro_f1=0.9923 epoch_seconds=11.2000
+[train] epoch=18 train_loss=0.6792 train_acc=0.9965 val_loss=0.8369 val_acc=0.9960 val_macro_f1=0.9932 epoch_seconds=11.3000
+[train] epoch=19 train_loss=0.6781 train_acc=0.9971 val_loss=0.8369 val_acc=0.9966 val_macro_f1=0.9938 epoch_seconds=11.3000
+[train] epoch=20 train_loss=0.6766 train_acc=0.9969 val_loss=0.8366 val_acc=0.9967 val_macro_f1=0.9938 epoch_seconds=11.3000
+[train] early stopping at epoch 20
+[train] done: {'tag': 'baseline_cnn_noclahe_s42', 'model': 'baseline_cnn', 'clahe': False, 'img_size': 48, 'params': 1075915, 'lr': 0.002, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 20, 'best_epoch': 15, 'best_val_macro_f1': 0.9938708166592441, 'train_minutes': 3.74, 'seed': 42, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T20:37:53', 'checkpoint': 'baseline_cnn_noclahe_s42.pt', 'best_val_acc': 0.9959126325201175, 'test_acc': 0.9942201108471892, 'test_macro_f1': 0.9931715701293732}
+[data] preprocessing 39209 train + 12630 test images at 64px ...
+Downloading: "https://download.pytorch.org/models/resnet18-f37072fd.pth" to /root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth
+
+  0%|          | 0.00/44.7M [00:00<?, ?B/s]
+ 27%|██▋       | 12.2M/44.7M [00:00<00:00, 128MB/s]
+ 65%|██████▌   | 29.1M/44.7M [00:00<00:00, 157MB/s]
+100%|██████████| 44.7M/44.7M [00:00<00:00, 159MB/s]
+[train] model=resnet18 params=11,198,571 img=64 train=31380 val=7829 lr=0.001 epochs=20 seed=42 clahe=True tag=resnet18_s42 device=cuda
+[train] epoch=1 train_loss=2.2030 train_acc=0.4935 val_loss=1.3615 val_acc=0.8199 val_macro_f1=0.8110 epoch_seconds=21.5000
+[train] epoch=2 train_loss=0.8235 train_acc=0.9380 val_loss=1.0675 val_acc=0.9214 val_macro_f1=0.9231 epoch_seconds=19.7000
+[train] epoch=3 train_loss=0.7575 train_acc=0.9646 val_loss=0.9505 val_acc=0.9475 val_macro_f1=0.9491 epoch_seconds=19.1000
+[train] epoch=4 train_loss=0.7040 train_acc=0.9772 val_loss=1.1104 val_acc=0.9350 val_macro_f1=0.9029 epoch_seconds=19.5000
+[train] epoch=5 train_loss=0.6743 train_acc=0.9847 val_loss=0.8673 val_acc=0.9778 val_macro_f1=0.9763 epoch_seconds=18.9000
+[train] epoch=6 train_loss=0.6949 train_acc=0.9798 val_loss=0.9093 val_acc=0.9667 val_macro_f1=0.9623 epoch_seconds=19.7000
+[train] epoch=7 train_loss=0.6550 train_acc=0.9899 val_loss=0.8295 val_acc=0.9863 val_macro_f1=0.9812 epoch_seconds=18.8000
+[train] epoch=8 train_loss=0.6377 train_acc=0.9931 val_loss=0.8934 val_acc=0.9706 val_macro_f1=0.9646 epoch_seconds=19.6000
+[train] epoch=9 train_loss=0.6443 train_acc=0.9905 val_loss=0.8326 val_acc=0.9859 val_macro_f1=0.9785 epoch_seconds=18.8000
+[train] epoch=10 train_loss=0.6266 train_acc=0.9966 val_loss=0.8184 val_acc=0.9889 val_macro_f1=0.9822 epoch_seconds=19.3000
+[train] epoch=11 train_loss=0.6276 train_acc=0.9962 val_loss=0.8197 val_acc=0.9877 val_macro_f1=0.9831 epoch_seconds=19.2000
+[train] epoch=12 train_loss=0.6206 train_acc=0.9982 val_loss=0.8052 val_acc=0.9916 val_macro_f1=0.9859 epoch_seconds=19.2000
+[train] epoch=13 train_loss=0.6226 train_acc=0.9974 val_loss=0.8092 val_acc=0.9891 val_macro_f1=0.9832 epoch_seconds=19.2000
+[train] epoch=14 train_loss=0.6188 train_acc=0.9988 val_loss=0.8088 val_acc=0.9899 val_macro_f1=0.9832 epoch_seconds=18.8000
+[train] epoch=15 train_loss=0.6183 train_acc=0.9984 val_loss=0.8148 val_acc=0.9905 val_macro_f1=0.9832 epoch_seconds=19.6000
+[train] epoch=16 train_loss=0.6163 train_acc=0.9992 val_loss=0.8117 val_acc=0.9908 val_macro_f1=0.9838 epoch_seconds=18.7000
+[train] epoch=17 train_loss=0.6151 train_acc=0.9996 val_loss=0.8049 val_acc=0.9921 val_macro_f1=0.9869 epoch_seconds=19.6000
+[train] epoch=18 train_loss=0.6149 train_acc=0.9996 val_loss=0.8035 val_acc=0.9930 val_macro_f1=0.9879 epoch_seconds=18.9000
+[train] epoch=19 train_loss=0.6143 train_acc=0.9997 val_loss=0.8018 val_acc=0.9937 val_macro_f1=0.9888 epoch_seconds=19.4000
+[train] epoch=20 train_loss=0.6153 train_acc=0.9995 val_loss=0.8037 val_acc=0.9925 val_macro_f1=0.9859 epoch_seconds=18.8000
+[train] done: {'tag': 'resnet18_s42', 'model': 'resnet18', 'clahe': True, 'img_size': 64, 'params': 11198571, 'lr': 0.001, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 20, 'best_epoch': 19, 'best_val_macro_f1': 0.9888018411859953, 'train_minutes': 6.46, 'seed': 42, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T20:44:48', 'checkpoint': 'resnet18_s42.pt', 'best_val_acc': 0.9937412185464299, 'test_acc': 0.9943784639746635, 'test_macro_f1': 0.9928398499062789}
+Downloading: "https://download.pytorch.org/models/mobilenet_v2-b0353104.pth" to /root/.cache/torch/hub/checkpoints/mobilenet_v2-b0353104.pth
+
+  0%|          | 0.00/13.6M [00:00<?, ?B/s]
+ 27%|██▋       | 3.62M/13.6M [00:00<00:00, 37.2MB/s]
+ 53%|█████▎    | 7.25M/13.6M [00:00<00:00, 28.0MB/s]
+100%|██████████| 13.6M/13.6M [00:00<00:00, 42.5MB/s]
+[train] model=mobilenet_v2 params=2,278,955 img=64 train=31380 val=7829 lr=0.001 epochs=20 seed=42 clahe=True tag=mobilenet_v2_s42 device=cuda
+[train] epoch=1 train_loss=2.3912 train_acc=0.4421 val_loss=1.5601 val_acc=0.7389 val_macro_f1=0.7213 epoch_seconds=38.6000
+[train] epoch=2 train_loss=0.9088 train_acc=0.8959 val_loss=1.1576 val_acc=0.9004 val_macro_f1=0.8981 epoch_seconds=19.7000
+[train] epoch=3 train_loss=0.7737 train_acc=0.9566 val_loss=1.0468 val_acc=0.9195 val_macro_f1=0.9205 epoch_seconds=20.9000
+[train] epoch=4 train_loss=0.7329 train_acc=0.9671 val_loss=0.9741 val_acc=0.9448 val_macro_f1=0.9488 epoch_seconds=20.0000
+[train] epoch=5 train_loss=0.6651 train_acc=0.9853 val_loss=0.9407 val_acc=0.9618 val_macro_f1=0.9486 epoch_seconds=20.1000
+[train] epoch=6 train_loss=0.6935 train_acc=0.9803 val_loss=0.9439 val_acc=0.9609 val_macro_f1=0.9583 epoch_seconds=20.5000
+[train] epoch=7 train_loss=0.6562 train_acc=0.9884 val_loss=0.8665 val_acc=0.9762 val_macro_f1=0.9774 epoch_seconds=19.6000
+[train] epoch=8 train_loss=0.6531 train_acc=0.9902 val_loss=0.8817 val_acc=0.9782 val_macro_f1=0.9744 epoch_seconds=20.7000
+[train] epoch=9 train_loss=0.6314 train_acc=0.9941 val_loss=0.8477 val_acc=0.9824 val_macro_f1=0.9813 epoch_seconds=19.7000
+[train] epoch=10 train_loss=0.6236 train_acc=0.9962 val_loss=0.8460 val_acc=0.9822 val_macro_f1=0.9845 epoch_seconds=20.6000
+[train] epoch=11 train_loss=0.6343 train_acc=0.9944 val_loss=0.8505 val_acc=0.9837 val_macro_f1=0.9826 epoch_seconds=19.8000
+[train] epoch=12 train_loss=0.6217 train_acc=0.9964 val_loss=0.8397 val_acc=0.9844 val_macro_f1=0.9844 epoch_seconds=20.8000
+[train] epoch=13 train_loss=0.6166 train_acc=0.9978 val_loss=0.8396 val_acc=0.9877 val_macro_f1=0.9858 epoch_seconds=19.7000
+[train] epoch=14 train_loss=0.6195 train_acc=0.9975 val_loss=0.8556 val_acc=0.9834 val_macro_f1=0.9829 epoch_seconds=20.8000
+[train] epoch=15 train_loss=0.6166 train_acc=0.9981 val_loss=0.8270 val_acc=0.9871 val_macro_f1=0.9859 epoch_seconds=19.7000
+[train] epoch=16 train_loss=0.6146 train_acc=0.9987 val_loss=0.8196 val_acc=0.9893 val_macro_f1=0.9876 epoch_seconds=20.3000
+[train] epoch=17 train_loss=0.6131 train_acc=0.9990 val_loss=0.8217 val_acc=0.9899 val_macro_f1=0.9889 epoch_seconds=19.8000
+[train] epoch=18 train_loss=0.6122 train_acc=0.9995 val_loss=0.8186 val_acc=0.9899 val_macro_f1=0.9888 epoch_seconds=20.2000
+[train] epoch=19 train_loss=0.6123 train_acc=0.9995 val_loss=0.8146 val_acc=0.9904 val_macro_f1=0.9901 epoch_seconds=20.2000
+[train] epoch=20 train_loss=0.6121 train_acc=0.9992 val_loss=0.8171 val_acc=0.9899 val_macro_f1=0.9885 epoch_seconds=19.8000
+[train] done: {'tag': 'mobilenet_v2_s42', 'model': 'mobilenet_v2', 'clahe': True, 'img_size': 64, 'params': 2278955, 'lr': 0.001, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 20, 'best_epoch': 19, 'best_val_macro_f1': 0.9901293185285032, 'train_minutes': 7.04, 'seed': 42, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T20:52:00', 'checkpoint': 'mobilenet_v2_s42.pt', 'best_val_acc': 0.9904202324690254, 'test_acc': 0.9890736342042755, 'test_macro_f1': 0.984226021848212}
+[train] model=baseline_cnn params=1,075,915 img=48 train=31380 val=7829 lr=0.002 epochs=20 seed=43 clahe=True tag=baseline_cnn_s43 device=cuda
+[train] epoch=1 train_loss=3.3465 train_acc=0.1404 val_loss=2.5236 val_acc=0.3785 val_macro_f1=0.3083 epoch_seconds=12.9000
+[train] epoch=2 train_loss=1.9054 train_acc=0.5467 val_loss=1.6585 val_acc=0.7024 val_macro_f1=0.7019 epoch_seconds=11.1000
+[train] epoch=3 train_loss=1.2474 train_acc=0.8009 val_loss=1.4101 val_acc=0.8232 val_macro_f1=0.8107 epoch_seconds=10.6000
+[train] epoch=4 train_loss=1.0097 train_acc=0.9021 val_loss=1.0542 val_acc=0.9539 val_macro_f1=0.9411 epoch_seconds=11.0000
+[train] epoch=5 train_loss=0.8820 train_acc=0.9524 val_loss=0.9506 val_acc=0.9807 val_macro_f1=0.9754 epoch_seconds=11.2000
+[train] epoch=6 train_loss=0.8290 train_acc=0.9674 val_loss=0.9521 val_acc=0.9764 val_macro_f1=0.9743 epoch_seconds=11.1000
+[train] epoch=7 train_loss=0.7876 train_acc=0.9792 val_loss=0.9194 val_acc=0.9888 val_macro_f1=0.9884 epoch_seconds=11.1000
+[train] epoch=8 train_loss=0.7586 train_acc=0.9852 val_loss=0.8752 val_acc=0.9908 val_macro_f1=0.9870 epoch_seconds=11.2000
+[train] epoch=9 train_loss=0.7350 train_acc=0.9900 val_loss=0.8589 val_acc=0.9922 val_macro_f1=0.9898 epoch_seconds=10.8000
+[train] epoch=10 train_loss=0.7200 train_acc=0.9924 val_loss=0.8543 val_acc=0.9928 val_macro_f1=0.9882 epoch_seconds=10.6000
+[train] epoch=11 train_loss=0.7110 train_acc=0.9928 val_loss=0.8574 val_acc=0.9935 val_macro_f1=0.9909 epoch_seconds=11.1000
+[train] epoch=12 train_loss=0.7084 train_acc=0.9939 val_loss=0.8402 val_acc=0.9958 val_macro_f1=0.9937 epoch_seconds=11.2000
+[train] epoch=13 train_loss=0.6960 train_acc=0.9949 val_loss=0.8434 val_acc=0.9940 val_macro_f1=0.9916 epoch_seconds=11.2000
+[train] epoch=14 train_loss=0.6912 train_acc=0.9953 val_loss=0.8286 val_acc=0.9953 val_macro_f1=0.9927 epoch_seconds=11.1000
+[train] epoch=15 train_loss=0.6838 train_acc=0.9966 val_loss=0.8286 val_acc=0.9944 val_macro_f1=0.9908 epoch_seconds=11.0000
+[train] epoch=16 train_loss=0.6782 train_acc=0.9973 val_loss=0.8268 val_acc=0.9955 val_macro_f1=0.9921 epoch_seconds=10.4000
+[train] epoch=17 train_loss=0.6750 train_acc=0.9977 val_loss=0.8237 val_acc=0.9951 val_macro_f1=0.9917 epoch_seconds=11.1000
+[train] early stopping at epoch 17
+[train] done: {'tag': 'baseline_cnn_s43', 'model': 'baseline_cnn', 'clahe': True, 'img_size': 48, 'params': 1075915, 'lr': 0.002, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 17, 'best_epoch': 12, 'best_val_macro_f1': 0.9937022103225325, 'train_minutes': 3.15, 'seed': 43, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T20:55:18', 'checkpoint': 'baseline_cnn_s43.pt', 'best_val_acc': 0.9957849022863712, 'test_acc': 0.9953285827395091, 'test_macro_f1': 0.9934266292453232}
+[train] model=baseline_cnn params=1,075,915 img=48 train=31380 val=7829 lr=0.002 epochs=20 seed=43 clahe=False tag=baseline_cnn_noclahe_s43 device=cuda
+[train] epoch=1 train_loss=3.3976 train_acc=0.1275 val_loss=2.8009 val_acc=0.3078 val_macro_f1=0.2450 epoch_seconds=12.9000
+[train] epoch=2 train_loss=2.1634 train_acc=0.4554 val_loss=1.9961 val_acc=0.5874 val_macro_f1=0.5611 epoch_seconds=11.2000
+[train] epoch=3 train_loss=1.4399 train_acc=0.7148 val_loss=1.5472 val_acc=0.7812 val_macro_f1=0.7721 epoch_seconds=11.4000
+[train] epoch=4 train_loss=1.1374 train_acc=0.8480 val_loss=1.1657 val_acc=0.9191 val_macro_f1=0.8954 epoch_seconds=10.3000
+[train] epoch=5 train_loss=0.9565 train_acc=0.9226 val_loss=0.9926 val_acc=0.9656 val_macro_f1=0.9634 epoch_seconds=11.1000
+[train] epoch=6 train_loss=0.8704 train_acc=0.9514 val_loss=0.9487 val_acc=0.9789 val_macro_f1=0.9766 epoch_seconds=11.2000
+[train] epoch=7 train_loss=0.8158 train_acc=0.9669 val_loss=0.9468 val_acc=0.9788 val_macro_f1=0.9759 epoch_seconds=11.2000
+[train] epoch=8 train_loss=0.7865 train_acc=0.9731 val_loss=0.9110 val_acc=0.9840 val_macro_f1=0.9788 epoch_seconds=11.2000
+[train] epoch=9 train_loss=0.7688 train_acc=0.9801 val_loss=0.8936 val_acc=0.9872 val_macro_f1=0.9852 epoch_seconds=11.2000
+[train] epoch=10 train_loss=0.7393 train_acc=0.9866 val_loss=0.8778 val_acc=0.9874 val_macro_f1=0.9814 epoch_seconds=10.7000
+[train] epoch=11 train_loss=0.7250 train_acc=0.9892 val_loss=0.8691 val_acc=0.9923 val_macro_f1=0.9899 epoch_seconds=10.7000
+[train] epoch=12 train_loss=0.7161 train_acc=0.9905 val_loss=0.8723 val_acc=0.9916 val_macro_f1=0.9879 epoch_seconds=11.2000
+[train] epoch=13 train_loss=0.7054 train_acc=0.9935 val_loss=0.8621 val_acc=0.9914 val_macro_f1=0.9851 epoch_seconds=11.3000
+[train] epoch=14 train_loss=0.6993 train_acc=0.9936 val_loss=0.8586 val_acc=0.9922 val_macro_f1=0.9856 epoch_seconds=11.3000
+[train] epoch=15 train_loss=0.6948 train_acc=0.9940 val_loss=0.8468 val_acc=0.9939 val_macro_f1=0.9910 epoch_seconds=11.4000
+[train] epoch=16 train_loss=0.6880 train_acc=0.9953 val_loss=0.8417 val_acc=0.9939 val_macro_f1=0.9915 epoch_seconds=11.2000
+[train] epoch=17 train_loss=0.6838 train_acc=0.9957 val_loss=0.8346 val_acc=0.9949 val_macro_f1=0.9931 epoch_seconds=10.4000
+[train] epoch=18 train_loss=0.6798 train_acc=0.9968 val_loss=0.8354 val_acc=0.9941 val_macro_f1=0.9916 epoch_seconds=11.0000
+[train] epoch=19 train_loss=0.6786 train_acc=0.9968 val_loss=0.8355 val_acc=0.9949 val_macro_f1=0.9921 epoch_seconds=11.4000
+[train] epoch=20 train_loss=0.6783 train_acc=0.9964 val_loss=0.8351 val_acc=0.9944 val_macro_f1=0.9917 epoch_seconds=11.2000
+[train] done: {'tag': 'baseline_cnn_noclahe_s43', 'model': 'baseline_cnn', 'clahe': False, 'img_size': 48, 'params': 1075915, 'lr': 0.002, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 20, 'best_epoch': 17, 'best_val_macro_f1': 0.993110159087193, 'train_minutes': 3.73, 'seed': 43, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T20:59:10', 'checkpoint': 'baseline_cnn_noclahe_s43.pt', 'best_val_acc': 0.9948907906501469, 'test_acc': 0.9908946951702297, 'test_macro_f1': 0.9831790090699853}
+[train] model=resnet18 params=11,198,571 img=64 train=31380 val=7829 lr=0.001 epochs=20 seed=43 clahe=True tag=resnet18_s43 device=cuda
+[train] epoch=1 train_loss=2.2595 train_acc=0.4935 val_loss=1.2884 val_acc=0.8272 val_macro_f1=0.8155 epoch_seconds=21.4000
+[train] epoch=2 train_loss=0.8225 train_acc=0.9386 val_loss=1.0232 val_acc=0.9387 val_macro_f1=0.9353 epoch_seconds=19.6000
+[train] epoch=3 train_loss=0.7410 train_acc=0.9696 val_loss=0.8810 val_acc=0.9720 val_macro_f1=0.9711 epoch_seconds=19.1000
+[train] epoch=4 train_loss=0.7096 train_acc=0.9761 val_loss=0.9776 val_acc=0.9455 val_macro_f1=0.9441 epoch_seconds=19.8000
+[train] epoch=5 train_loss=0.7052 train_acc=0.9792 val_loss=0.8900 val_acc=0.9747 val_macro_f1=0.9646 epoch_seconds=18.9000
+[train] epoch=6 train_loss=0.6554 train_acc=0.9896 val_loss=0.8950 val_acc=0.9748 val_macro_f1=0.9673 epoch_seconds=19.7000
+[train] epoch=7 train_loss=0.6386 train_acc=0.9937 val_loss=1.0915 val_acc=0.9278 val_macro_f1=0.9195 epoch_seconds=18.9000
+[train] epoch=8 train_loss=0.6550 train_acc=0.9894 val_loss=0.8754 val_acc=0.9695 val_macro_f1=0.9709 epoch_seconds=19.7000
+[train] early stopping at epoch 8
+[train] done: {'tag': 'resnet18_s43', 'model': 'resnet18', 'clahe': True, 'img_size': 64, 'params': 11198571, 'lr': 0.001, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 8, 'best_epoch': 3, 'best_val_macro_f1': 0.9711024975132889, 'train_minutes': 2.62, 'seed': 43, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T21:01:55', 'checkpoint': 'resnet18_s43.pt', 'best_val_acc': 0.9720270788095542, 'test_acc': 0.9623911322248614, 'test_macro_f1': 0.9553413268703955}
+[train] model=mobilenet_v2 params=2,278,955 img=64 train=31380 val=7829 lr=0.001 epochs=20 seed=43 clahe=True tag=mobilenet_v2_s43 device=cuda
+[train] epoch=1 train_loss=2.4444 train_acc=0.4242 val_loss=1.5651 val_acc=0.7224 val_macro_f1=0.6866 epoch_seconds=37.6000
+[train] epoch=2 train_loss=0.9153 train_acc=0.8936 val_loss=1.1631 val_acc=0.8847 val_macro_f1=0.8679 epoch_seconds=20.4000
+[train] epoch=3 train_loss=0.7899 train_acc=0.9515 val_loss=1.0119 val_acc=0.9415 val_macro_f1=0.9467 epoch_seconds=19.6000
+[train] epoch=4 train_loss=0.7100 train_acc=0.9722 val_loss=0.9024 val_acc=0.9691 val_macro_f1=0.9684 epoch_seconds=20.4000
+[train] epoch=5 train_loss=0.6789 train_acc=0.9828 val_loss=0.9066 val_acc=0.9640 val_macro_f1=0.9631 epoch_seconds=19.6000
+[train] epoch=6 train_loss=0.6628 train_acc=0.9867 val_loss=0.8898 val_acc=0.9762 val_macro_f1=0.9667 epoch_seconds=20.3000
+[train] epoch=7 train_loss=0.6409 train_acc=0.9917 val_loss=0.8849 val_acc=0.9778 val_macro_f1=0.9710 epoch_seconds=19.3000
+[train] epoch=8 train_loss=0.6642 train_acc=0.9861 val_loss=0.8902 val_acc=0.9711 val_macro_f1=0.9727 epoch_seconds=20.4000
+[train] epoch=9 train_loss=0.6388 train_acc=0.9917 val_loss=0.8458 val_acc=0.9821 val_macro_f1=0.9820 epoch_seconds=19.6000
+[train] epoch=10 train_loss=0.6393 train_acc=0.9931 val_loss=0.8693 val_acc=0.9773 val_macro_f1=0.9728 epoch_seconds=20.6000
+[train] epoch=11 train_loss=0.6458 train_acc=0.9920 val_loss=0.8663 val_acc=0.9787 val_macro_f1=0.9754 epoch_seconds=19.4000
+[train] epoch=12 train_loss=0.6236 train_acc=0.9957 val_loss=0.8471 val_acc=0.9822 val_macro_f1=0.9795 epoch_seconds=20.4000
+[train] epoch=13 train_loss=0.6212 train_acc=0.9972 val_loss=0.8478 val_acc=0.9828 val_macro_f1=0.9797 epoch_seconds=19.3000
+[train] epoch=14 train_loss=0.6176 train_acc=0.9975 val_loss=0.8373 val_acc=0.9859 val_macro_f1=0.9829 epoch_seconds=20.5000
+[train] epoch=15 train_loss=0.6162 train_acc=0.9981 val_loss=0.8395 val_acc=0.9849 val_macro_f1=0.9816 epoch_seconds=19.3000
+[train] epoch=16 train_loss=0.6137 train_acc=0.9987 val_loss=0.8387 val_acc=0.9856 val_macro_f1=0.9821 epoch_seconds=20.3000
+[train] epoch=17 train_loss=0.6133 train_acc=0.9991 val_loss=0.8388 val_acc=0.9858 val_macro_f1=0.9819 epoch_seconds=19.4000
+[train] epoch=18 train_loss=0.6119 train_acc=0.9994 val_loss=0.8345 val_acc=0.9872 val_macro_f1=0.9828 epoch_seconds=20.3000
+[train] epoch=19 train_loss=0.6114 train_acc=0.9994 val_loss=0.8356 val_acc=0.9865 val_macro_f1=0.9821 epoch_seconds=19.2000
+[train] early stopping at epoch 19
+[train] done: {'tag': 'mobilenet_v2_s43', 'model': 'mobilenet_v2', 'clahe': True, 'img_size': 64, 'params': 2278955, 'lr': 0.001, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 19, 'best_epoch': 14, 'best_val_macro_f1': 0.9829484543713963, 'train_minutes': 6.6, 'seed': 43, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T21:08:41', 'checkpoint': 'mobilenet_v2_s43.pt', 'best_val_acc': 0.9859496742879039, 'test_acc': 0.988202692003167, 'test_macro_f1': 0.9837127503464606}
+[train] model=baseline_cnn params=1,075,915 img=48 train=31380 val=7829 lr=0.002 epochs=20 seed=44 clahe=True tag=baseline_cnn_s44 device=cuda
+[train] epoch=1 train_loss=3.3556 train_acc=0.1334 val_loss=2.6353 val_acc=0.3239 val_macro_f1=0.2647 epoch_seconds=13.0000
+[train] epoch=2 train_loss=1.9044 train_acc=0.5416 val_loss=1.5940 val_acc=0.7687 val_macro_f1=0.7771 epoch_seconds=11.4000
+[train] epoch=3 train_loss=1.2177 train_acc=0.8109 val_loss=1.1529 val_acc=0.9276 val_macro_f1=0.9277 epoch_seconds=11.4000
+[train] epoch=4 train_loss=0.9942 train_acc=0.9097 val_loss=1.1033 val_acc=0.9415 val_macro_f1=0.9452 epoch_seconds=11.2000
+[train] epoch=5 train_loss=0.8731 train_acc=0.9533 val_loss=0.9699 val_acc=0.9814 val_macro_f1=0.9800 epoch_seconds=10.7000
+[train] epoch=6 train_loss=0.8100 train_acc=0.9734 val_loss=0.9571 val_acc=0.9739 val_macro_f1=0.9698 epoch_seconds=11.1000
+[train] epoch=7 train_loss=0.7773 train_acc=0.9805 val_loss=0.9141 val_acc=0.9848 val_macro_f1=0.9747 epoch_seconds=11.3000
+[train] epoch=8 train_loss=0.7435 train_acc=0.9874 val_loss=0.8647 val_acc=0.9930 val_macro_f1=0.9910 epoch_seconds=11.4000
+[train] epoch=9 train_loss=0.7258 train_acc=0.9912 val_loss=0.8622 val_acc=0.9928 val_macro_f1=0.9931 epoch_seconds=11.3000
+[train] epoch=10 train_loss=0.7213 train_acc=0.9909 val_loss=0.8600 val_acc=0.9930 val_macro_f1=0.9905 epoch_seconds=11.5000
+[train] epoch=11 train_loss=0.7090 train_acc=0.9928 val_loss=0.8639 val_acc=0.9921 val_macro_f1=0.9889 epoch_seconds=11.2000
+[train] epoch=12 train_loss=0.6975 train_acc=0.9944 val_loss=0.8397 val_acc=0.9940 val_macro_f1=0.9917 epoch_seconds=10.4000
+[train] epoch=13 train_loss=0.6882 train_acc=0.9958 val_loss=0.8393 val_acc=0.9950 val_macro_f1=0.9930 epoch_seconds=11.4000
+[train] epoch=14 train_loss=0.6848 train_acc=0.9962 val_loss=0.8363 val_acc=0.9955 val_macro_f1=0.9929 epoch_seconds=11.5000
+[train] early stopping at epoch 14
+[train] done: {'tag': 'baseline_cnn_s44', 'model': 'baseline_cnn', 'clahe': True, 'img_size': 48, 'params': 1075915, 'lr': 0.002, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 14, 'best_epoch': 9, 'best_val_macro_f1': 0.9931087661092811, 'train_minutes': 2.65, 'seed': 44, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T21:11:29', 'checkpoint': 'baseline_cnn_s44.pt', 'best_val_acc': 0.9928471069102056, 'test_acc': 0.9888361045130641, 'test_macro_f1': 0.9864883080564296}
+[train] model=baseline_cnn params=1,075,915 img=48 train=31380 val=7829 lr=0.002 epochs=20 seed=44 clahe=False tag=baseline_cnn_noclahe_s44 device=cuda
+[train] epoch=1 train_loss=3.4251 train_acc=0.1144 val_loss=2.9242 val_acc=0.2288 val_macro_f1=0.1684 epoch_seconds=13.1000
+[train] epoch=2 train_loss=2.2332 train_acc=0.4278 val_loss=1.8338 val_acc=0.6615 val_macro_f1=0.6663 epoch_seconds=11.3000
+[train] epoch=3 train_loss=1.4522 train_acc=0.6999 val_loss=1.3941 val_acc=0.8225 val_macro_f1=0.8024 epoch_seconds=10.8000
+[train] epoch=4 train_loss=1.1432 train_acc=0.8459 val_loss=1.2298 val_acc=0.9025 val_macro_f1=0.9015 epoch_seconds=10.9000
+[train] epoch=5 train_loss=0.9568 train_acc=0.9227 val_loss=1.0691 val_acc=0.9559 val_macro_f1=0.9364 epoch_seconds=11.3000
+[train] epoch=6 train_loss=0.8672 train_acc=0.9526 val_loss=0.9517 val_acc=0.9776 val_macro_f1=0.9813 epoch_seconds=11.3000
+[train] epoch=7 train_loss=0.8189 train_acc=0.9660 val_loss=0.9504 val_acc=0.9753 val_macro_f1=0.9704 epoch_seconds=11.3000
+[train] epoch=8 train_loss=0.7881 train_acc=0.9750 val_loss=0.9154 val_acc=0.9890 val_macro_f1=0.9873 epoch_seconds=11.3000
+[train] epoch=9 train_loss=0.7620 train_acc=0.9812 val_loss=0.9014 val_acc=0.9848 val_macro_f1=0.9835 epoch_seconds=11.4000
+[train] epoch=10 train_loss=0.7549 train_acc=0.9824 val_loss=0.8990 val_acc=0.9854 val_macro_f1=0.9834 epoch_seconds=10.5000
+[train] epoch=11 train_loss=0.7301 train_acc=0.9876 val_loss=0.8797 val_acc=0.9856 val_macro_f1=0.9821 epoch_seconds=11.0000
+[train] epoch=12 train_loss=0.7200 train_acc=0.9895 val_loss=0.8652 val_acc=0.9945 val_macro_f1=0.9918 epoch_seconds=11.3000
+[train] epoch=13 train_loss=0.7090 train_acc=0.9920 val_loss=0.8611 val_acc=0.9953 val_macro_f1=0.9934 epoch_seconds=11.2000
+[train] epoch=14 train_loss=0.7017 train_acc=0.9931 val_loss=0.8499 val_acc=0.9963 val_macro_f1=0.9938 epoch_seconds=11.3000
+[train] epoch=15 train_loss=0.6948 train_acc=0.9941 val_loss=0.8461 val_acc=0.9954 val_macro_f1=0.9936 epoch_seconds=11.4000
+[train] epoch=16 train_loss=0.6894 train_acc=0.9952 val_loss=0.8379 val_acc=0.9966 val_macro_f1=0.9950 epoch_seconds=10.8000
+[train] epoch=17 train_loss=0.6863 train_acc=0.9954 val_loss=0.8396 val_acc=0.9963 val_macro_f1=0.9947 epoch_seconds=10.7000
+[train] epoch=18 train_loss=0.6817 train_acc=0.9962 val_loss=0.8367 val_acc=0.9969 val_macro_f1=0.9953 epoch_seconds=11.6000
+[train] epoch=19 train_loss=0.6799 train_acc=0.9964 val_loss=0.8356 val_acc=0.9971 val_macro_f1=0.9956 epoch_seconds=11.5000
+[train] epoch=20 train_loss=0.6794 train_acc=0.9967 val_loss=0.8356 val_acc=0.9968 val_macro_f1=0.9952 epoch_seconds=11.5000
+[train] done: {'tag': 'baseline_cnn_noclahe_s44', 'model': 'baseline_cnn', 'clahe': False, 'img_size': 48, 'params': 1075915, 'lr': 0.002, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 20, 'best_epoch': 19, 'best_val_macro_f1': 0.995596403499005, 'train_minutes': 3.76, 'seed': 44, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T21:15:22', 'checkpoint': 'baseline_cnn_noclahe_s44.pt', 'best_val_acc': 0.9970622046238344, 'test_acc': 0.9933491686460808, 'test_macro_f1': 0.9903153672501485}
+[train] model=resnet18 params=11,198,571 img=64 train=31380 val=7829 lr=0.001 epochs=20 seed=44 clahe=True tag=resnet18_s44 device=cuda
+[train] epoch=1 train_loss=2.2055 train_acc=0.5091 val_loss=1.3002 val_acc=0.8202 val_macro_f1=0.8166 epoch_seconds=22.0000
+[train] epoch=2 train_loss=0.8116 train_acc=0.9428 val_loss=0.9681 val_acc=0.9474 val_macro_f1=0.9428 epoch_seconds=20.0000
+[train] epoch=3 train_loss=0.7605 train_acc=0.9661 val_loss=1.1486 val_acc=0.8932 val_macro_f1=0.8659 epoch_seconds=19.2000
+[train] epoch=4 train_loss=0.7072 train_acc=0.9760 val_loss=0.9227 val_acc=0.9651 val_macro_f1=0.9615 epoch_seconds=19.7000
+[train] epoch=5 train_loss=0.6947 train_acc=0.9793 val_loss=0.9728 val_acc=0.9524 val_macro_f1=0.9385 epoch_seconds=19.0000
+[train] epoch=6 train_loss=0.6601 train_acc=0.9872 val_loss=0.9316 val_acc=0.9587 val_macro_f1=0.9529 epoch_seconds=19.7000
+[train] epoch=7 train_loss=0.6443 train_acc=0.9913 val_loss=1.6591 val_acc=0.8483 val_macro_f1=0.8843 epoch_seconds=19.1000
+[train] epoch=8 train_loss=0.6457 train_acc=0.9909 val_loss=0.8340 val_acc=0.9851 val_macro_f1=0.9794 epoch_seconds=20.0000
+[train] epoch=9 train_loss=0.6427 train_acc=0.9926 val_loss=0.9368 val_acc=0.9568 val_macro_f1=0.9300 epoch_seconds=19.1000
+[train] epoch=10 train_loss=0.6523 train_acc=0.9912 val_loss=0.8387 val_acc=0.9847 val_macro_f1=0.9862 epoch_seconds=19.6000
+[train] epoch=11 train_loss=0.6241 train_acc=0.9967 val_loss=0.8179 val_acc=0.9899 val_macro_f1=0.9867 epoch_seconds=19.1000
+[train] epoch=12 train_loss=0.6211 train_acc=0.9979 val_loss=0.8275 val_acc=0.9886 val_macro_f1=0.9885 epoch_seconds=19.5000
+[train] epoch=13 train_loss=0.6188 train_acc=0.9982 val_loss=0.8149 val_acc=0.9911 val_macro_f1=0.9907 epoch_seconds=19.3000
+[train] epoch=14 train_loss=0.6179 train_acc=0.9988 val_loss=0.8128 val_acc=0.9917 val_macro_f1=0.9902 epoch_seconds=19.7000
+[train] epoch=15 train_loss=0.6175 train_acc=0.9989 val_loss=0.8098 val_acc=0.9931 val_macro_f1=0.9923 epoch_seconds=19.4000
+[train] epoch=16 train_loss=0.6164 train_acc=0.9993 val_loss=0.8107 val_acc=0.9914 val_macro_f1=0.9902 epoch_seconds=19.1000
+[train] epoch=17 train_loss=0.6145 train_acc=0.9993 val_loss=0.8154 val_acc=0.9912 val_macro_f1=0.9901 epoch_seconds=19.4000
+[train] epoch=18 train_loss=0.6149 train_acc=0.9996 val_loss=0.8138 val_acc=0.9920 val_macro_f1=0.9905 epoch_seconds=19.3000
+[train] epoch=19 train_loss=0.6144 train_acc=0.9997 val_loss=0.8058 val_acc=0.9932 val_macro_f1=0.9916 epoch_seconds=19.4000
+[train] epoch=20 train_loss=0.6144 train_acc=0.9996 val_loss=0.8066 val_acc=0.9934 val_macro_f1=0.9921 epoch_seconds=19.1000
+[train] early stopping at epoch 20
+[train] done: {'tag': 'resnet18_s44', 'model': 'resnet18', 'clahe': True, 'img_size': 64, 'params': 11198571, 'lr': 0.001, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 20, 'best_epoch': 15, 'best_val_macro_f1': 0.992279980821293, 'train_minutes': 6.53, 'seed': 44, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T21:22:03', 'checkpoint': 'resnet18_s44.pt', 'best_val_acc': 0.9931025673776983, 'test_acc': 0.9950910530482977, 'test_macro_f1': 0.9933433914803271}
+[train] model=mobilenet_v2 params=2,278,955 img=64 train=31380 val=7829 lr=0.001 epochs=20 seed=44 clahe=True tag=mobilenet_v2_s44 device=cuda
+[train] epoch=1 train_loss=2.4403 train_acc=0.4155 val_loss=1.6364 val_acc=0.6841 val_macro_f1=0.6585 epoch_seconds=37.9000
+[train] epoch=2 train_loss=0.9152 train_acc=0.8890 val_loss=1.1388 val_acc=0.8976 val_macro_f1=0.8930 epoch_seconds=20.4000
+[train] epoch=3 train_loss=0.7981 train_acc=0.9471 val_loss=1.0647 val_acc=0.9308 val_macro_f1=0.9101 epoch_seconds=20.3000
+[train] epoch=4 train_loss=0.7254 train_acc=0.9709 val_loss=0.9308 val_acc=0.9547 val_macro_f1=0.9582 epoch_seconds=20.8000
+[train] epoch=5 train_loss=0.6786 train_acc=0.9818 val_loss=0.8919 val_acc=0.9677 val_macro_f1=0.9669 epoch_seconds=19.8000
+[train] epoch=6 train_loss=0.6626 train_acc=0.9873 val_loss=0.8604 val_acc=0.9810 val_macro_f1=0.9786 epoch_seconds=20.7000
+[train] epoch=7 train_loss=0.6510 train_acc=0.9895 val_loss=0.8806 val_acc=0.9727 val_macro_f1=0.9719 epoch_seconds=19.8000
+[train] epoch=8 train_loss=0.6468 train_acc=0.9913 val_loss=0.8512 val_acc=0.9831 val_macro_f1=0.9799 epoch_seconds=20.9000
+[train] epoch=9 train_loss=0.6268 train_acc=0.9948 val_loss=0.8450 val_acc=0.9824 val_macro_f1=0.9815 epoch_seconds=19.8000
+[train] epoch=10 train_loss=0.6320 train_acc=0.9944 val_loss=0.8549 val_acc=0.9815 val_macro_f1=0.9766 epoch_seconds=20.8000
+[train] epoch=11 train_loss=0.6395 train_acc=0.9923 val_loss=0.8708 val_acc=0.9782 val_macro_f1=0.9698 epoch_seconds=20.0000
+[train] epoch=12 train_loss=0.6368 train_acc=0.9935 val_loss=0.8619 val_acc=0.9828 val_macro_f1=0.9796 epoch_seconds=20.6000
+[train] epoch=13 train_loss=0.6239 train_acc=0.9964 val_loss=0.8332 val_acc=0.9849 val_macro_f1=0.9832 epoch_seconds=20.0000
+[train] epoch=14 train_loss=0.6187 train_acc=0.9973 val_loss=0.8307 val_acc=0.9889 val_macro_f1=0.9856 epoch_seconds=20.4000
+[train] epoch=15 train_loss=0.6179 train_acc=0.9980 val_loss=0.8455 val_acc=0.9826 val_macro_f1=0.9737 epoch_seconds=20.4000
+[train] epoch=16 train_loss=0.6170 train_acc=0.9986 val_loss=0.8226 val_acc=0.9888 val_macro_f1=0.9890 epoch_seconds=19.9000
+[train] epoch=17 train_loss=0.6151 train_acc=0.9982 val_loss=0.8323 val_acc=0.9874 val_macro_f1=0.9851 epoch_seconds=20.9000
+[train] epoch=18 train_loss=0.6138 train_acc=0.9986 val_loss=0.8220 val_acc=0.9899 val_macro_f1=0.9880 epoch_seconds=19.6000
+[train] epoch=19 train_loss=0.6129 train_acc=0.9992 val_loss=0.8219 val_acc=0.9899 val_macro_f1=0.9882 epoch_seconds=20.7000
+[train] epoch=20 train_loss=0.6131 train_acc=0.9989 val_loss=0.8230 val_acc=0.9893 val_macro_f1=0.9873 epoch_seconds=19.6000
+[train] done: {'tag': 'mobilenet_v2_s44', 'model': 'mobilenet_v2', 'clahe': True, 'img_size': 64, 'params': 2278955, 'lr': 0.001, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 20, 'best_epoch': 16, 'best_val_macro_f1': 0.9890139547505478, 'train_minutes': 7.06, 'seed': 44, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T21:29:17', 'checkpoint': 'mobilenet_v2_s44.pt', 'best_val_acc': 0.9887597394303231, 'test_acc': 0.9853523357086302, 'test_macro_f1': 0.9818134397497104}
+[train] model=baseline_cnn params=1,075,915 img=48 train=31380 val=7829 lr=0.002 epochs=20 seed=45 clahe=True tag=baseline_cnn_s45 device=cuda
+[train] epoch=1 train_loss=3.3212 train_acc=0.1308 val_loss=2.5490 val_acc=0.3419 val_macro_f1=0.2972 epoch_seconds=13.1000
+[train] epoch=2 train_loss=1.8761 train_acc=0.5503 val_loss=1.6038 val_acc=0.7696 val_macro_f1=0.7306 epoch_seconds=11.4000
+[train] epoch=3 train_loss=1.2403 train_acc=0.8051 val_loss=1.2402 val_acc=0.9157 val_macro_f1=0.9160 epoch_seconds=11.6000
+[train] epoch=4 train_loss=1.0027 train_acc=0.9065 val_loss=1.1098 val_acc=0.9495 val_macro_f1=0.9296 epoch_seconds=11.4000
+[train] epoch=5 train_loss=0.8804 train_acc=0.9536 val_loss=0.9754 val_acc=0.9792 val_macro_f1=0.9770 epoch_seconds=10.5000
+[train] epoch=6 train_loss=0.8162 train_acc=0.9720 val_loss=0.9159 val_acc=0.9845 val_macro_f1=0.9774 epoch_seconds=11.1000
+[train] epoch=7 train_loss=0.7734 train_acc=0.9826 val_loss=0.8940 val_acc=0.9895 val_macro_f1=0.9861 epoch_seconds=11.4000
+[train] epoch=8 train_loss=0.7550 train_acc=0.9859 val_loss=0.8795 val_acc=0.9909 val_macro_f1=0.9907 epoch_seconds=11.4000
+[train] epoch=9 train_loss=0.7314 train_acc=0.9898 val_loss=0.8643 val_acc=0.9934 val_macro_f1=0.9920 epoch_seconds=11.4000
+[train] epoch=10 train_loss=0.7161 train_acc=0.9917 val_loss=0.8382 val_acc=0.9949 val_macro_f1=0.9944 epoch_seconds=11.5000
+[train] epoch=11 train_loss=0.7061 train_acc=0.9938 val_loss=0.8413 val_acc=0.9948 val_macro_f1=0.9931 epoch_seconds=11.3000
+[train] epoch=12 train_loss=0.7030 train_acc=0.9938 val_loss=0.8355 val_acc=0.9959 val_macro_f1=0.9946 epoch_seconds=10.5000
+[train] epoch=13 train_loss=0.6929 train_acc=0.9950 val_loss=0.8455 val_acc=0.9954 val_macro_f1=0.9932 epoch_seconds=11.1000
+[train] epoch=14 train_loss=0.6858 train_acc=0.9962 val_loss=0.8256 val_acc=0.9957 val_macro_f1=0.9942 epoch_seconds=11.5000
+[train] epoch=15 train_loss=0.6807 train_acc=0.9975 val_loss=0.8258 val_acc=0.9953 val_macro_f1=0.9943 epoch_seconds=11.4000
+[train] epoch=16 train_loss=0.6754 train_acc=0.9978 val_loss=0.8209 val_acc=0.9957 val_macro_f1=0.9947 epoch_seconds=11.3000
+[train] epoch=17 train_loss=0.6732 train_acc=0.9974 val_loss=0.8184 val_acc=0.9958 val_macro_f1=0.9944 epoch_seconds=11.3000
+[train] epoch=18 train_loss=0.6700 train_acc=0.9979 val_loss=0.8170 val_acc=0.9959 val_macro_f1=0.9949 epoch_seconds=11.0000
+[train] epoch=19 train_loss=0.6686 train_acc=0.9981 val_loss=0.8167 val_acc=0.9962 val_macro_f1=0.9950 epoch_seconds=10.4000
+[train] epoch=20 train_loss=0.6680 train_acc=0.9982 val_loss=0.8168 val_acc=0.9964 val_macro_f1=0.9952 epoch_seconds=11.3000
+[train] done: {'tag': 'baseline_cnn_s45', 'model': 'baseline_cnn', 'clahe': True, 'img_size': 48, 'params': 1075915, 'lr': 0.002, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 20, 'best_epoch': 20, 'best_val_macro_f1': 0.9951984298961186, 'train_minutes': 3.77, 'seed': 45, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T21:33:12', 'checkpoint': 'baseline_cnn_s45.pt', 'best_val_acc': 0.9964235534551028, 'test_acc': 0.9955661124307205, 'test_macro_f1': 0.9959934138192565}
+[train] model=baseline_cnn params=1,075,915 img=48 train=31380 val=7829 lr=0.002 epochs=20 seed=45 clahe=False tag=baseline_cnn_noclahe_s45 device=cuda
+[train] epoch=1 train_loss=3.3911 train_acc=0.1127 val_loss=2.8475 val_acc=0.2652 val_macro_f1=0.2106 epoch_seconds=13.1000
+[train] epoch=2 train_loss=2.1067 train_acc=0.4739 val_loss=1.8079 val_acc=0.6937 val_macro_f1=0.6471 epoch_seconds=11.4000
+[train] epoch=3 train_loss=1.3970 train_acc=0.7353 val_loss=1.3457 val_acc=0.8378 val_macro_f1=0.8407 epoch_seconds=11.5000
+[train] epoch=4 train_loss=1.1132 train_acc=0.8579 val_loss=1.4136 val_acc=0.8361 val_macro_f1=0.8119 epoch_seconds=10.7000
+[train] epoch=5 train_loss=1.0070 train_acc=0.9072 val_loss=1.0103 val_acc=0.9608 val_macro_f1=0.9543 epoch_seconds=10.9000
+[train] epoch=6 train_loss=0.8773 train_acc=0.9527 val_loss=0.9652 val_acc=0.9743 val_macro_f1=0.9715 epoch_seconds=11.3000
+[train] epoch=7 train_loss=0.8256 train_acc=0.9663 val_loss=0.9255 val_acc=0.9802 val_macro_f1=0.9618 epoch_seconds=11.3000
+[train] epoch=8 train_loss=0.7978 train_acc=0.9732 val_loss=0.9207 val_acc=0.9815 val_macro_f1=0.9762 epoch_seconds=11.4000
+[train] epoch=9 train_loss=0.7708 train_acc=0.9805 val_loss=0.9071 val_acc=0.9861 val_macro_f1=0.9793 epoch_seconds=11.4000
+[train] epoch=10 train_loss=0.7498 train_acc=0.9849 val_loss=0.8801 val_acc=0.9890 val_macro_f1=0.9846 epoch_seconds=11.2000
+[train] epoch=11 train_loss=0.7417 train_acc=0.9863 val_loss=0.8733 val_acc=0.9882 val_macro_f1=0.9820 epoch_seconds=10.4000
+[train] epoch=12 train_loss=0.7308 train_acc=0.9876 val_loss=0.8584 val_acc=0.9939 val_macro_f1=0.9908 epoch_seconds=11.3000
+[train] epoch=13 train_loss=0.7142 train_acc=0.9916 val_loss=0.8616 val_acc=0.9920 val_macro_f1=0.9872 epoch_seconds=11.4000
+[train] epoch=14 train_loss=0.7039 train_acc=0.9936 val_loss=0.8471 val_acc=0.9954 val_macro_f1=0.9913 epoch_seconds=11.3000
+[train] epoch=15 train_loss=0.6991 train_acc=0.9945 val_loss=0.8493 val_acc=0.9913 val_macro_f1=0.9856 epoch_seconds=11.2000
+[train] epoch=16 train_loss=0.6931 train_acc=0.9953 val_loss=0.8388 val_acc=0.9951 val_macro_f1=0.9915 epoch_seconds=11.3000
+[train] epoch=17 train_loss=0.6892 train_acc=0.9957 val_loss=0.8376 val_acc=0.9955 val_macro_f1=0.9911 epoch_seconds=10.8000
+[train] epoch=18 train_loss=0.6861 train_acc=0.9959 val_loss=0.8375 val_acc=0.9955 val_macro_f1=0.9911 epoch_seconds=10.7000
+[train] epoch=19 train_loss=0.6841 train_acc=0.9963 val_loss=0.8361 val_acc=0.9953 val_macro_f1=0.9905 epoch_seconds=11.2000
+[train] epoch=20 train_loss=0.6835 train_acc=0.9967 val_loss=0.8367 val_acc=0.9950 val_macro_f1=0.9901 epoch_seconds=11.4000
+[train] done: {'tag': 'baseline_cnn_noclahe_s45', 'model': 'baseline_cnn', 'clahe': False, 'img_size': 48, 'params': 1075915, 'lr': 0.002, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 20, 'best_epoch': 16, 'best_val_macro_f1': 0.9914703970099221, 'train_minutes': 3.76, 'seed': 45, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T21:37:06', 'checkpoint': 'baseline_cnn_noclahe_s45.pt', 'best_val_acc': 0.9951462511176395, 'test_acc': 0.9928741092636579, 'test_macro_f1': 0.9908387267591967}
+[train] model=resnet18 params=11,198,571 img=64 train=31380 val=7829 lr=0.001 epochs=20 seed=45 clahe=True tag=resnet18_s45 device=cuda
+[train] epoch=1 train_loss=2.1818 train_acc=0.5137 val_loss=1.2887 val_acc=0.8368 val_macro_f1=0.8439 epoch_seconds=21.5000
+[train] epoch=2 train_loss=0.8125 train_acc=0.9430 val_loss=1.0892 val_acc=0.9186 val_macro_f1=0.8940 epoch_seconds=19.5000
+[train] epoch=3 train_loss=0.7398 train_acc=0.9688 val_loss=1.1848 val_acc=0.8840 val_macro_f1=0.8703 epoch_seconds=18.9000
+[train] epoch=4 train_loss=0.7181 train_acc=0.9737 val_loss=1.0553 val_acc=0.9368 val_macro_f1=0.9202 epoch_seconds=19.3000
+[train] epoch=5 train_loss=0.7478 train_acc=0.9688 val_loss=0.9189 val_acc=0.9612 val_macro_f1=0.9635 epoch_seconds=18.8000
+[train] epoch=6 train_loss=0.6607 train_acc=0.9879 val_loss=0.8395 val_acc=0.9839 val_macro_f1=0.9845 epoch_seconds=19.6000
+[train] epoch=7 train_loss=0.6404 train_acc=0.9933 val_loss=0.8527 val_acc=0.9803 val_macro_f1=0.9795 epoch_seconds=18.7000
+[train] epoch=8 train_loss=0.6394 train_acc=0.9935 val_loss=0.8229 val_acc=0.9875 val_macro_f1=0.9872 epoch_seconds=19.3000
+[train] epoch=9 train_loss=0.6264 train_acc=0.9965 val_loss=0.8180 val_acc=0.9893 val_macro_f1=0.9878 epoch_seconds=18.8000
+[train] epoch=10 train_loss=0.6311 train_acc=0.9955 val_loss=0.8189 val_acc=0.9877 val_macro_f1=0.9851 epoch_seconds=19.1000
+[train] epoch=11 train_loss=0.6367 train_acc=0.9938 val_loss=0.8162 val_acc=0.9877 val_macro_f1=0.9864 epoch_seconds=19.3000
+[train] epoch=12 train_loss=0.6287 train_acc=0.9961 val_loss=0.8145 val_acc=0.9888 val_macro_f1=0.9898 epoch_seconds=18.7000
+[train] epoch=13 train_loss=0.6208 train_acc=0.9978 val_loss=0.8036 val_acc=0.9914 val_macro_f1=0.9901 epoch_seconds=19.4000
+[train] epoch=14 train_loss=0.6180 train_acc=0.9988 val_loss=0.8030 val_acc=0.9928 val_macro_f1=0.9919 epoch_seconds=18.8000
+[train] epoch=15 train_loss=0.6220 train_acc=0.9981 val_loss=0.8085 val_acc=0.9903 val_macro_f1=0.9901 epoch_seconds=19.6000
+[train] epoch=16 train_loss=0.6167 train_acc=0.9991 val_loss=0.8007 val_acc=0.9921 val_macro_f1=0.9909 epoch_seconds=18.7000
+[train] epoch=17 train_loss=0.6151 train_acc=0.9994 val_loss=0.8056 val_acc=0.9923 val_macro_f1=0.9927 epoch_seconds=19.4000
+[train] epoch=18 train_loss=0.6143 train_acc=0.9997 val_loss=0.8032 val_acc=0.9923 val_macro_f1=0.9908 epoch_seconds=18.6000
+[train] epoch=19 train_loss=0.6146 train_acc=0.9995 val_loss=0.8040 val_acc=0.9925 val_macro_f1=0.9914 epoch_seconds=19.0000
+[train] epoch=20 train_loss=0.6144 train_acc=0.9995 val_loss=0.8012 val_acc=0.9934 val_macro_f1=0.9929 epoch_seconds=18.7000
+[train] done: {'tag': 'resnet18_s45', 'model': 'resnet18', 'clahe': True, 'img_size': 64, 'params': 11198571, 'lr': 0.001, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 20, 'best_epoch': 20, 'best_val_macro_f1': 0.9929137579487981, 'train_minutes': 6.41, 'seed': 45, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T21:43:40', 'checkpoint': 'resnet18_s45.pt', 'best_val_acc': 0.993358027845191, 'test_acc': 0.9947743467933492, 'test_macro_f1': 0.9928337680428898}
+[train] model=mobilenet_v2 params=2,278,955 img=64 train=31380 val=7829 lr=0.001 epochs=20 seed=45 clahe=True tag=mobilenet_v2_s45 device=cuda
+[train] epoch=1 train_loss=2.4046 train_acc=0.4349 val_loss=1.5743 val_acc=0.7122 val_macro_f1=0.6863 epoch_seconds=35.8000
+[train] epoch=2 train_loss=0.9165 train_acc=0.8881 val_loss=1.1097 val_acc=0.9023 val_macro_f1=0.9154 epoch_seconds=19.6000
+[train] epoch=3 train_loss=0.7796 train_acc=0.9534 val_loss=1.0454 val_acc=0.9244 val_macro_f1=0.9294 epoch_seconds=19.5000
+[train] epoch=4 train_loss=0.7526 train_acc=0.9621 val_loss=0.9393 val_acc=0.9628 val_macro_f1=0.9590 epoch_seconds=19.6000
+[train] epoch=5 train_loss=0.6810 train_acc=0.9818 val_loss=0.9094 val_acc=0.9628 val_macro_f1=0.9546 epoch_seconds=19.0000
+[train] epoch=6 train_loss=0.6610 train_acc=0.9874 val_loss=1.0186 val_acc=0.9416 val_macro_f1=0.9093 epoch_seconds=19.8000
+[train] epoch=7 train_loss=0.6957 train_acc=0.9811 val_loss=0.9089 val_acc=0.9693 val_macro_f1=0.9717 epoch_seconds=19.1000
+[train] epoch=8 train_loss=0.6430 train_acc=0.9907 val_loss=0.8391 val_acc=0.9814 val_macro_f1=0.9820 epoch_seconds=20.0000
+[train] epoch=9 train_loss=0.6377 train_acc=0.9931 val_loss=0.8574 val_acc=0.9798 val_macro_f1=0.9785 epoch_seconds=19.4000
+[train] epoch=10 train_loss=0.6300 train_acc=0.9946 val_loss=0.8274 val_acc=0.9862 val_macro_f1=0.9888 epoch_seconds=20.1000
+[train] epoch=11 train_loss=0.6203 train_acc=0.9966 val_loss=0.8199 val_acc=0.9894 val_macro_f1=0.9892 epoch_seconds=19.4000
+[train] epoch=12 train_loss=0.6216 train_acc=0.9961 val_loss=0.8358 val_acc=0.9843 val_macro_f1=0.9840 epoch_seconds=20.1000
+[train] epoch=13 train_loss=0.6205 train_acc=0.9963 val_loss=0.8318 val_acc=0.9898 val_macro_f1=0.9897 epoch_seconds=19.5000
+[train] epoch=14 train_loss=0.6219 train_acc=0.9968 val_loss=0.8242 val_acc=0.9899 val_macro_f1=0.9884 epoch_seconds=19.9000
+[train] epoch=15 train_loss=0.6202 train_acc=0.9971 val_loss=0.8192 val_acc=0.9871 val_macro_f1=0.9871 epoch_seconds=19.5000
+[train] epoch=16 train_loss=0.6163 train_acc=0.9983 val_loss=0.8164 val_acc=0.9898 val_macro_f1=0.9896 epoch_seconds=20.0000
+[train] epoch=17 train_loss=0.6138 train_acc=0.9988 val_loss=0.8195 val_acc=0.9897 val_macro_f1=0.9893 epoch_seconds=19.3000
+[train] epoch=18 train_loss=0.6123 train_acc=0.9993 val_loss=0.8157 val_acc=0.9902 val_macro_f1=0.9881 epoch_seconds=20.0000
+[train] early stopping at epoch 18
+[train] done: {'tag': 'mobilenet_v2_s45', 'model': 'mobilenet_v2', 'clahe': True, 'img_size': 64, 'params': 2278955, 'lr': 0.001, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 18, 'best_epoch': 13, 'best_val_macro_f1': 0.9897102234382223, 'train_minutes': 6.17, 'seed': 45, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T21:49:59', 'checkpoint': 'mobilenet_v2_s45.pt', 'best_val_acc': 0.9897815813002938, 'test_acc': 0.9855106888361045, 'test_macro_f1': 0.9838766294342822}
+[train] model=baseline_cnn params=1,075,915 img=48 train=31380 val=7829 lr=0.002 epochs=20 seed=46 clahe=True tag=baseline_cnn_s46 device=cuda
+[train] epoch=1 train_loss=3.3154 train_acc=0.1444 val_loss=2.4817 val_acc=0.3788 val_macro_f1=0.3184 epoch_seconds=13.0000
+[train] epoch=2 train_loss=1.8768 train_acc=0.5562 val_loss=1.5365 val_acc=0.7944 val_macro_f1=0.7905 epoch_seconds=10.6000
+[train] epoch=3 train_loss=1.2071 train_acc=0.8200 val_loss=1.2481 val_acc=0.9055 val_macro_f1=0.8916 epoch_seconds=10.9000
+[train] epoch=4 train_loss=0.9905 train_acc=0.9108 val_loss=1.1245 val_acc=0.9203 val_macro_f1=0.9147 epoch_seconds=11.3000
+[train] epoch=5 train_loss=0.8851 train_acc=0.9514 val_loss=0.9822 val_acc=0.9700 val_macro_f1=0.9616 epoch_seconds=11.1000
+[train] epoch=6 train_loss=0.8105 train_acc=0.9723 val_loss=0.9142 val_acc=0.9862 val_macro_f1=0.9794 epoch_seconds=11.3000
+[train] epoch=7 train_loss=0.7781 train_acc=0.9793 val_loss=0.9225 val_acc=0.9810 val_macro_f1=0.9712 epoch_seconds=11.3000
+[train] epoch=8 train_loss=0.7686 train_acc=0.9818 val_loss=0.8746 val_acc=0.9886 val_macro_f1=0.9864 epoch_seconds=10.8000
+[train] epoch=9 train_loss=0.7268 train_acc=0.9902 val_loss=0.8665 val_acc=0.9897 val_macro_f1=0.9831 epoch_seconds=10.5000
+[train] epoch=10 train_loss=0.7172 train_acc=0.9915 val_loss=0.8753 val_acc=0.9903 val_macro_f1=0.9862 epoch_seconds=11.4000
+[train] epoch=11 train_loss=0.7040 train_acc=0.9931 val_loss=0.8507 val_acc=0.9922 val_macro_f1=0.9893 epoch_seconds=11.3000
+[train] epoch=12 train_loss=0.6977 train_acc=0.9941 val_loss=0.8420 val_acc=0.9948 val_macro_f1=0.9925 epoch_seconds=11.2000
+[train] epoch=13 train_loss=0.6897 train_acc=0.9951 val_loss=0.8342 val_acc=0.9943 val_macro_f1=0.9919 epoch_seconds=11.2000
+[train] epoch=14 train_loss=0.6840 train_acc=0.9963 val_loss=0.8342 val_acc=0.9945 val_macro_f1=0.9926 epoch_seconds=11.2000
+[train] epoch=15 train_loss=0.6786 train_acc=0.9971 val_loss=0.8321 val_acc=0.9943 val_macro_f1=0.9910 epoch_seconds=10.5000
+[train] epoch=16 train_loss=0.6766 train_acc=0.9967 val_loss=0.8260 val_acc=0.9958 val_macro_f1=0.9926 epoch_seconds=10.8000
+[train] epoch=17 train_loss=0.6730 train_acc=0.9974 val_loss=0.8221 val_acc=0.9968 val_macro_f1=0.9942 epoch_seconds=11.3000
+[train] epoch=18 train_loss=0.6697 train_acc=0.9976 val_loss=0.8231 val_acc=0.9964 val_macro_f1=0.9936 epoch_seconds=11.2000
+[train] epoch=19 train_loss=0.6674 train_acc=0.9986 val_loss=0.8228 val_acc=0.9964 val_macro_f1=0.9941 epoch_seconds=11.3000
+[train] epoch=20 train_loss=0.6678 train_acc=0.9982 val_loss=0.8224 val_acc=0.9964 val_macro_f1=0.9941 epoch_seconds=11.1000
+[train] done: {'tag': 'baseline_cnn_s46', 'model': 'baseline_cnn', 'clahe': True, 'img_size': 48, 'params': 1075915, 'lr': 0.002, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 20, 'best_epoch': 17, 'best_val_macro_f1': 0.9942371511568687, 'train_minutes': 3.72, 'seed': 46, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T21:53:52', 'checkpoint': 'baseline_cnn_s46.pt', 'best_val_acc': 0.9968067441563419, 'test_acc': 0.9947743467933492, 'test_macro_f1': 0.9938834226352192}
+[train] model=baseline_cnn params=1,075,915 img=48 train=31380 val=7829 lr=0.002 epochs=20 seed=46 clahe=False tag=baseline_cnn_noclahe_s46 device=cuda
+[train] epoch=1 train_loss=3.3771 train_acc=0.1283 val_loss=2.7309 val_acc=0.2710 val_macro_f1=0.2088 epoch_seconds=13.1000
+[train] epoch=2 train_loss=2.1377 train_acc=0.4603 val_loss=1.7511 val_acc=0.7014 val_macro_f1=0.7018 epoch_seconds=11.3000
+[train] epoch=3 train_loss=1.3979 train_acc=0.7339 val_loss=1.4126 val_acc=0.8265 val_macro_f1=0.8159 epoch_seconds=11.4000
+[train] epoch=4 train_loss=1.1166 train_acc=0.8549 val_loss=1.1488 val_acc=0.9350 val_macro_f1=0.9223 epoch_seconds=11.2000
+[train] epoch=5 train_loss=0.9555 train_acc=0.9236 val_loss=1.0348 val_acc=0.9479 val_macro_f1=0.9492 epoch_seconds=11.2000
+[train] epoch=6 train_loss=0.8584 train_acc=0.9547 val_loss=1.0041 val_acc=0.9653 val_macro_f1=0.9495 epoch_seconds=10.9000
+[train] epoch=7 train_loss=0.8178 train_acc=0.9663 val_loss=0.9441 val_acc=0.9768 val_macro_f1=0.9700 epoch_seconds=10.6000
+[train] epoch=8 train_loss=0.7927 train_acc=0.9732 val_loss=0.9082 val_acc=0.9843 val_macro_f1=0.9736 epoch_seconds=11.2000
+[train] epoch=9 train_loss=0.7659 train_acc=0.9805 val_loss=0.8915 val_acc=0.9863 val_macro_f1=0.9798 epoch_seconds=11.3000
+[train] epoch=10 train_loss=0.7442 train_acc=0.9847 val_loss=0.8990 val_acc=0.9845 val_macro_f1=0.9789 epoch_seconds=11.3000
+[train] epoch=11 train_loss=0.7328 train_acc=0.9861 val_loss=0.8675 val_acc=0.9884 val_macro_f1=0.9868 epoch_seconds=11.4000
+[train] epoch=12 train_loss=0.7197 train_acc=0.9892 val_loss=0.8551 val_acc=0.9937 val_macro_f1=0.9920 epoch_seconds=11.3000
+[train] epoch=13 train_loss=0.7076 train_acc=0.9917 val_loss=0.8524 val_acc=0.9908 val_macro_f1=0.9888 epoch_seconds=10.7000
+[train] epoch=14 train_loss=0.7017 train_acc=0.9934 val_loss=0.8416 val_acc=0.9948 val_macro_f1=0.9923 epoch_seconds=11.2000
+[train] epoch=15 train_loss=0.6963 train_acc=0.9944 val_loss=0.8485 val_acc=0.9934 val_macro_f1=0.9929 epoch_seconds=11.8000
+[train] epoch=16 train_loss=0.6880 train_acc=0.9962 val_loss=0.8367 val_acc=0.9957 val_macro_f1=0.9927 epoch_seconds=11.6000
+[train] epoch=17 train_loss=0.6841 train_acc=0.9960 val_loss=0.8306 val_acc=0.9966 val_macro_f1=0.9961 epoch_seconds=11.7000
+[train] epoch=18 train_loss=0.6809 train_acc=0.9963 val_loss=0.8315 val_acc=0.9955 val_macro_f1=0.9933 epoch_seconds=11.7000
+[train] epoch=19 train_loss=0.6787 train_acc=0.9967 val_loss=0.8299 val_acc=0.9960 val_macro_f1=0.9944 epoch_seconds=11.5000
+[train] epoch=20 train_loss=0.6776 train_acc=0.9970 val_loss=0.8299 val_acc=0.9959 val_macro_f1=0.9941 epoch_seconds=10.9000
+[train] done: {'tag': 'baseline_cnn_noclahe_s46', 'model': 'baseline_cnn', 'clahe': False, 'img_size': 48, 'params': 1075915, 'lr': 0.002, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 20, 'best_epoch': 17, 'best_val_macro_f1': 0.9961214947261756, 'train_minutes': 3.79, 'seed': 46, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T21:57:47', 'checkpoint': 'baseline_cnn_noclahe_s46.pt', 'best_val_acc': 0.9965512836888492, 'test_acc': 0.9906571654790182, 'test_macro_f1': 0.9841320491006289}
+[train] model=resnet18 params=11,198,571 img=64 train=31380 val=7829 lr=0.001 epochs=20 seed=46 clahe=True tag=resnet18_s46 device=cuda
+[train] epoch=1 train_loss=2.1836 train_acc=0.5105 val_loss=1.3256 val_acc=0.8199 val_macro_f1=0.8191 epoch_seconds=22.8000
+[train] epoch=2 train_loss=0.8241 train_acc=0.9395 val_loss=1.1197 val_acc=0.8933 val_macro_f1=0.8708 epoch_seconds=19.4000
+[train] epoch=3 train_loss=0.7435 train_acc=0.9712 val_loss=1.4127 val_acc=0.8362 val_macro_f1=0.7643 epoch_seconds=20.0000
+[train] epoch=4 train_loss=0.7597 train_acc=0.9634 val_loss=1.0205 val_acc=0.9415 val_macro_f1=0.9472 epoch_seconds=19.3000
+[train] epoch=5 train_loss=0.6581 train_acc=0.9889 val_loss=0.9084 val_acc=0.9710 val_macro_f1=0.9655 epoch_seconds=20.4000
+[train] epoch=6 train_loss=0.6847 train_acc=0.9828 val_loss=0.9559 val_acc=0.9584 val_macro_f1=0.9583 epoch_seconds=19.2000
+[train] epoch=7 train_loss=0.6496 train_acc=0.9915 val_loss=0.9182 val_acc=0.9719 val_macro_f1=0.9409 epoch_seconds=19.9000
+[train] epoch=8 train_loss=0.6386 train_acc=0.9934 val_loss=0.9070 val_acc=0.9658 val_macro_f1=0.9451 epoch_seconds=19.1000
+[train] epoch=9 train_loss=0.6773 train_acc=0.9842 val_loss=1.0235 val_acc=0.9557 val_macro_f1=0.9255 epoch_seconds=19.8000
+[train] epoch=10 train_loss=0.6414 train_acc=0.9933 val_loss=0.9008 val_acc=0.9742 val_macro_f1=0.9525 epoch_seconds=19.2000
+[train] early stopping at epoch 10
+[train] done: {'tag': 'resnet18_s46', 'model': 'resnet18', 'clahe': True, 'img_size': 64, 'params': 11198571, 'lr': 0.001, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 10, 'best_epoch': 5, 'best_val_macro_f1': 0.965455231800806, 'train_minutes': 3.33, 'seed': 46, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T22:01:14', 'checkpoint': 'resnet18_s46.pt', 'best_val_acc': 0.9710052369395836, 'test_acc': 0.9747426761678543, 'test_macro_f1': 0.9694535634868261}
+[train] model=mobilenet_v2 params=2,278,955 img=64 train=31380 val=7829 lr=0.001 epochs=20 seed=46 clahe=True tag=mobilenet_v2_s46 device=cuda
+[train] epoch=1 train_loss=2.4105 train_acc=0.4338 val_loss=1.5534 val_acc=0.7203 val_macro_f1=0.6918 epoch_seconds=37.3000
+[train] epoch=2 train_loss=0.9255 train_acc=0.8895 val_loss=1.1327 val_acc=0.8996 val_macro_f1=0.9003 epoch_seconds=19.6000
+[train] epoch=3 train_loss=0.7758 train_acc=0.9533 val_loss=1.0126 val_acc=0.9327 val_macro_f1=0.9322 epoch_seconds=21.4000
+[train] epoch=4 train_loss=0.7305 train_acc=0.9685 val_loss=0.9505 val_acc=0.9600 val_macro_f1=0.9496 epoch_seconds=20.3000
+[train] epoch=5 train_loss=0.6611 train_acc=0.9871 val_loss=0.8786 val_acc=0.9746 val_macro_f1=0.9732 epoch_seconds=20.7000
+[train] epoch=6 train_loss=0.6609 train_acc=0.9870 val_loss=0.9056 val_acc=0.9727 val_macro_f1=0.9686 epoch_seconds=21.3000
+[train] epoch=7 train_loss=0.6734 train_acc=0.9851 val_loss=0.9458 val_acc=0.9554 val_macro_f1=0.9521 epoch_seconds=20.3000
+[train] epoch=8 train_loss=0.6860 train_acc=0.9807 val_loss=0.9321 val_acc=0.9563 val_macro_f1=0.9422 epoch_seconds=21.9000
+[train] epoch=9 train_loss=0.6514 train_acc=0.9883 val_loss=0.8570 val_acc=0.9840 val_macro_f1=0.9834 epoch_seconds=20.3000
+[train] epoch=10 train_loss=0.6321 train_acc=0.9938 val_loss=0.8557 val_acc=0.9812 val_macro_f1=0.9767 epoch_seconds=21.4000
+[train] epoch=11 train_loss=0.6297 train_acc=0.9946 val_loss=0.8727 val_acc=0.9796 val_macro_f1=0.9768 epoch_seconds=20.8000
+[train] epoch=12 train_loss=0.6323 train_acc=0.9932 val_loss=0.8403 val_acc=0.9852 val_macro_f1=0.9835 epoch_seconds=20.8000
+[train] epoch=13 train_loss=0.6204 train_acc=0.9969 val_loss=0.8295 val_acc=0.9871 val_macro_f1=0.9846 epoch_seconds=20.1000
+[train] epoch=14 train_loss=0.6169 train_acc=0.9977 val_loss=0.8274 val_acc=0.9888 val_macro_f1=0.9855 epoch_seconds=19.5000
+[train] epoch=15 train_loss=0.6152 train_acc=0.9984 val_loss=0.8346 val_acc=0.9874 val_macro_f1=0.9823 epoch_seconds=20.3000
+[train] epoch=16 train_loss=0.6141 train_acc=0.9987 val_loss=0.8297 val_acc=0.9877 val_macro_f1=0.9837 epoch_seconds=19.6000
+[train] epoch=17 train_loss=0.6139 train_acc=0.9986 val_loss=0.8243 val_acc=0.9888 val_macro_f1=0.9843 epoch_seconds=19.9000
+[train] epoch=18 train_loss=0.6131 train_acc=0.9990 val_loss=0.8263 val_acc=0.9882 val_macro_f1=0.9844 epoch_seconds=19.6000
+[train] epoch=19 train_loss=0.6125 train_acc=0.9993 val_loss=0.8260 val_acc=0.9882 val_macro_f1=0.9847 epoch_seconds=20.3000
+[train] early stopping at epoch 19
+[train] done: {'tag': 'mobilenet_v2_s46', 'model': 'mobilenet_v2', 'clahe': True, 'img_size': 64, 'params': 2278955, 'lr': 0.001, 'batch_size': 128, 'max_epochs': 20, 'patience': 5, 'epochs_run': 19, 'best_epoch': 14, 'best_val_macro_f1': 0.9855105828518328, 'train_minutes': 6.76, 'seed': 46, 'split_seed': 42, 'device': 'Tesla T4', 'finished': '2026-12-05T22:08:10', 'checkpoint': 'mobilenet_v2_s46.pt', 'best_val_acc': 0.9887597394303231, 'test_acc': 0.9849564528899446, 'test_macro_f1': 0.9798265995297943}

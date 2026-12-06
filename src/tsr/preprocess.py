@@ -45,13 +45,18 @@ def apply_clahe(rgb: np.ndarray) -> np.ndarray:
     return cv2.cvtColor(lab, cv2.COLOR_LAB2RGB)
 
 
-def preprocess_array(rgb: np.ndarray, img_size: int) -> np.ndarray:
-    """RGB uint8 (any size) -> CLAHE -> resized RGB uint8 (img_size x img_size)."""
+def preprocess_array(rgb: np.ndarray, img_size: int, clahe: bool = True) -> np.ndarray:
+    """RGB uint8 (any size) -> CLAHE (optional, on by default) -> resized RGB uint8 (img_size x img_size).
+
+    ``clahe=False`` exists only for the CLAHE ablation study; every deployed model uses CLAHE.
+    """
     if rgb.ndim == 2:
         rgb = cv2.cvtColor(rgb, cv2.COLOR_GRAY2RGB)
     if rgb.shape[2] == 4:
         rgb = cv2.cvtColor(rgb, cv2.COLOR_RGBA2RGB)
-    rgb = apply_clahe(np.ascontiguousarray(rgb))
+    rgb = np.ascontiguousarray(rgb)
+    if clahe:
+        rgb = apply_clahe(rgb)
     interp = cv2.INTER_AREA if min(rgb.shape[:2]) > img_size else cv2.INTER_CUBIC
     return cv2.resize(rgb, (img_size, img_size), interpolation=interp)
 

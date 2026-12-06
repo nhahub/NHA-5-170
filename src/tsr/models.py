@@ -6,7 +6,7 @@ import torch.nn as nn
 from torchvision import models as tvm
 
 # Default input resolution per architecture (decided in Stage 4 design). Training runs on a
-# free cloud GPU (Kaggle); inference stays CPU-friendly.
+# free cloud GPU (Google Colab T4); inference stays CPU-friendly.
 DEFAULT_IMG_SIZE = {"baseline_cnn": 48, "resnet18": 64, "mobilenet_v2": 64}
 
 
@@ -63,7 +63,8 @@ def count_parameters(model: nn.Module) -> int:
     return sum(p.numel() for p in model.parameters())
 
 
-def save_checkpoint(path, model: nn.Module, name: str, img_size: int, extra: dict | None = None) -> None:
+def save_checkpoint(path, model: nn.Module, name: str, img_size: int, extra: dict | None = None,
+                    clahe: bool = True) -> None:
     from .classes import CLASS_NAMES
     from .config import MEAN, STD
 
@@ -71,7 +72,9 @@ def save_checkpoint(path, model: nn.Module, name: str, img_size: int, extra: dic
         "model_name": name, "img_size": img_size,
         "state_dict": {k: v.detach().cpu() for k, v in model.state_dict().items()},
         "class_names": CLASS_NAMES, "mean": MEAN, "std": STD,
-        "preprocessing": "RGB -> CLAHE(L channel, clip=2.0, tiles=4x4) -> resize -> ImageNet normalise",
+        "clahe": clahe,
+        "preprocessing": ("RGB -> CLAHE(L channel, clip=2.0, tiles=4x4) -> resize -> ImageNet normalise" if clahe
+                          else "RGB -> resize -> ImageNet normalise (no CLAHE; ablation model)"),
         **(extra or {}),
     }, path)
 

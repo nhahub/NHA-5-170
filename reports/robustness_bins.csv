@@ -1,0 +1,25 @@
+model,group,bin,images,accuracy,errors
+baseline_cnn,brightness,dark (<50),3718,0.9897794513179129,38
+baseline_cnn,brightness,medium (50-120),6276,0.9939451880178458,38
+baseline_cnn,brightness,bright (>=120),2636,0.9977238239757208,6
+baseline_cnn,size,small (<35 px),3629,0.987599889776798,45
+baseline_cnn,size,medium (35-59 px),6350,0.9954330708661417,29
+baseline_cnn,size,large (>=60 px),2651,0.996982270841192,8
+resnet18,brightness,dark (<50),3718,0.9927380311995697,27
+resnet18,brightness,medium (50-120),6276,0.9955385595920969,28
+resnet18,brightness,bright (>=120),2636,0.9958270106221547,11
+resnet18,size,small (<35 px),3629,0.9862220997519978,50
+resnet18,size,medium (35-59 px),6350,0.9977952755905511,14
+resnet18,size,large (>=60 px),2651,0.999245567710298,2
+mobilenet_v2,brightness,dark (<50),3718,0.9854760623991393,54
+mobilenet_v2,brightness,medium (50-120),6276,0.9891650732950924,68
+mobilenet_v2,brightness,bright (>=120),2636,0.9939301972685888,16
+mobilenet_v2,size,small (<35 px),3629,0.9765775695783963,85
+mobilenet_v2,size,medium (35-59 px),6350,0.9948031496062992,33
+mobilenet_v2,size,large (>=60 px),2651,0.99245567710298,20
+baseline_cnn_noclahe,brightness,dark (<50),3718,0.9862829478214094,51
+baseline_cnn_noclahe,brightness,medium (50-120),6276,0.9918738049713193,51
+baseline_cnn_noclahe,brightness,bright (>=120),2636,0.9939301972685888,16
+baseline_cnn_noclahe,size,small (<35 px),3629,0.9864976577569579,49
+baseline_cnn_noclahe,size,medium (35-59 px),6350,0.9932283464566929,43
+baseline_cnn_noclahe,size,large (>=60 px),2651,0.990192380233874,26

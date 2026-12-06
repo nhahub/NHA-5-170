@@ -94,7 +94,8 @@ def draw(frame_bgr: np.ndarray, dets: list[Detection], fps: float | None = None)
 
 
 def process_video(predictor: Predictor, src: str, dst: str, conf_thr: float = 0.80,
-                  max_frames: int | None = None) -> dict:
+                  max_frames: int | None = None, record: list | None = None) -> dict:
+    """Annotate a video. If ``record`` is a list, the detections of every frame are appended to it."""
     cap = cv2.VideoCapture(src)
     if not cap.isOpened():
         raise ValueError(f"Cannot open video: {src}")
@@ -114,6 +115,8 @@ def process_video(predictor: Predictor, src: str, dst: str, conf_thr: float = 0.
         writer.write(draw(frame, dets, ema))
         n += 1
         n_det += len(dets)
+        if record is not None:
+            record.append(dets)
         for d in dets:
             classes_seen[d.class_name] = classes_seen.get(d.class_name, 0) + 1
     cap.release()
@@ -121,3 +124,55 @@ def process_video(predictor: Predictor, src: str, dst: str, conf_thr: float = 0.
     elapsed = time.perf_counter() - t0
     return {"frames": n, "detections": n_det, "processing_fps": round(n / elapsed, 2) if elapsed else 0.0,
             "seconds": round(elapsed, 2), "resolution": f"{w}x{h}", "classes_seen": classes_seen}
+
+
+MIN_CORRECT_FRAMES = 3  # a sign counts as recognised when labelled correctly in >= 3 frames (0.12 s at 25 FPS)
+
+
+def _center_inside(det_box, gt_box) -> bool:
+    cx, cy = (det_box[0] + det_box[2]) / 2, (det_box[1] + det_box[3]) / 2
+    return gt_box[0] <= cx <= gt_box[2] and gt_box[1] <= cy <= gt_box[3]
+
+
+def score_against_ground_truth(frame_dets: list[list[Detection]], gt: dict,
+                               min_correct_frames: int = MIN_CORRECT_FRAMES) -> dict:
+    """Compare per-frame detections with the clip's ground truth (written by make_demo_video.py).
+
+    A detection belongs to a ground-truth sign visible in the same frame when the centre of the
+    detection box lies inside the sign's box. Matched detections are correct or wrong labels;
+    unmatched detections are false positives (background regions).
+    """
+    signs = {s["sign"]: {**s, "correct_frames": 0, "wrong_frames": 0, "wrong_labels": {}} for s in gt["signs"]}
+    false_pos = 0
+    for t, dets in enumerate(frame_dets):
+        visible = gt["frame_boxes"][t] if t < len(gt["frame_boxes"]) else []
+        for d in dets:
+            match = next((v for v in visible if _center_inside(d.box, v["box"])), None)
+            if match is None:
+                false_pos += 1
+                continue
+            s = signs[match["sign"]]
+            if d.class_id == match["class_id"]:
+                s["correct_frames"] += 1
+            else:
+                s["wrong_frames"] += 1
+                s["wrong_labels"][d.class_name] = s["wrong_labels"].get(d.class_name, 0) + 1
+    per_sign = list(signs.values())
+    in_clip = [s for s in per_sign if s["frames_visible"] > 0]
+    recognised = [s for s in in_clip if s["correct_frames"] >= min_correct_frames]
+    wrong = [s for s in in_clip if s["wrong_frames"] > 0]
+    return {
+        "signs_in_clip": len(in_clip),
+        "signs_recognised": len(recognised),
+        "signs_missed": len(in_clip) - len(recognised),
+        "signs_with_wrong_label": len(wrong),
+        "wrong_label_detections": int(sum(s["wrong_frames"] for s in in_clip)),
+        "false_positive_detections": false_pos,
+        "recognised_classes": [s["class_name"] for s in recognised],
+        "missed_classes": sorted(s["class_name"] for s in in_clip if s["correct_frames"] < min_correct_frames),
+        "rule": (f"a sign is recognised when it is labelled correctly in >= {min_correct_frames} frames; a detection "
+                 f"belongs to a sign when its box centre lies inside the ground-truth box in that frame"),
+        "per_sign": [{k: s[k] for k in ("sign", "class_id", "class_name", "first_frame", "last_frame",
+                                         "frames_visible", "correct_frames", "wrong_frames", "wrong_labels")}
+                     for s in per_sign],
+    }

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DELIV = ROOT / "Project Documentation Guidelines"
 FIG = ROOT / "reports" / "figures"
 DIA = ROOT / "docs" / "diagrams"
-DATE = "30 November 2026"
+DATE = "30 November 2026 (v1)  |  revised 5 December 2026 (v2)"
 
 
 def load(name: str, default=None):
@@ -22,7 +22,19 @@ def load(name: str, default=None):
 
 # =========================================================================== STAGE 3
 def stage3() -> None:
-    d = Doc("Stage 3: Requirements Gathering", DATE)
+    d = Doc("Stage 3: Requirements Gathering", DATE, version="v2")
+
+    d.h("Document history - please read first")
+    d.box("This document was due on 16 October 2026 but was written down in its final form on 30 November 2026, AFTER "
+          "the system had been implemented. We state this openly. What came before implementation: the objectives and "
+          "targets (O-01..O-04, >= 95% accuracy, >= 0.90 macro F1, < 100 ms, >= 10 FPS) from the Stage 1 plan, the scope, "
+          "and the decisions from the Stage 2 literature review. What was written with knowledge of the implementation: "
+          "the detailed wording of the requirements (exact endpoints, error codes, file names) and the test-case links. "
+          "No target was lowered to match a result.\n"
+          "v2 (5 December 2026) changes: FR-06 now selects the deployment model on VALIDATION results averaged over "
+          "several training seeds (v1 used TEST macro F1 - a reviewer correctly pointed out that this uses the test set "
+          "for a decision); NFR-05 now requires several seeds; FR-12 now requires the video numbers to be computed "
+          "against the clip's ground truth; FR-14 (robustness study) was added.")
 
     d.h("1. Problem Statement")
     d.box("Drivers and driver-assistance prototypes need to recognise traffic signs reliably, but commercial ADAS "
@@ -57,13 +69,14 @@ def stage3() -> None:
         ["FR-03", "The system shall apply identical preprocessing (CLAHE, resize, normalisation) in training and inference.", "Must", "O-01", "One shared function used by train, API and UI (TC-04)."],
         ["FR-04", "The system shall train a baseline CNN and at least one transfer-learning model with logged, reproducible settings.", "Must", "O-02", "Checkpoints + experiments.csv + history json exist for each model."],
         ["FR-05", "The system shall evaluate every model on the untouched official test set and report accuracy, macro precision/recall/F1, per-class metrics and a confusion matrix.", "Must", "O-02", "metrics_<model>.json, per_class_<model>.csv, confusion_<model>.png generated."],
-        ["FR-06", "The system shall select the deployment model with a documented rule - the fastest model whose test macro F1 is within 0.005 of the best and whose p95 CPU latency is < 100 ms - and save it with metadata.", "Must", "O-02", "models/best_model.pt contains class names, image size, preprocessing."],
+        ["FR-06", "The system shall select the deployment model with a documented rule - the fastest model family whose MEAN VALIDATION macro F1 over seeds is within 0.005 of the best and whose end-to-end p95 CPU latency is < 100 ms - and save it with metadata. Test results are only reported, never used to choose.", "Must", "O-02", "models/best_model.pt contains class names, image size, preprocessing."],
         ["FR-07", "The API shall expose POST /predict that accepts one image and returns class id, class name, confidence, top-k and latency.", "Must", "O-03", "TC-12 returns 200 with the documented JSON schema."],
         ["FR-08", "The API shall reject invalid inputs with clear errors: unsupported type (415), corrupt/empty (400), oversize >5 MB (413), missing file (422).", "Must", "O-03", "TC-14..TC-18 return the specified codes."],
         ["FR-09", "The API shall expose /health, /model-info, /classes and POST /predict/batch (<=16 images).", "Should", "O-03", "TC-10, TC-11, TC-18 pass."],
         ["FR-10", "The UI shall let a user upload an image (or choose a sample) and display the predicted class, confidence and top-5 chart.", "Must", "O-03", "Manual UI test MT-01 passes."],
         ["FR-11", "The UI shall show model comparison metrics and the confusion matrix of the selected model.", "Should", "O-02", "Model tab renders comparison table and figures (MT-03)."],
-        ["FR-12", "The system shall process a recorded video: propose sign regions, classify crops, draw labels and report processed FPS.", "Could", "O-04", "demo_output.mp4 + video_benchmark.json produced (TC-20)."],
+        ["FR-12", "The system shall process a recorded video: propose sign regions, classify crops, draw labels and report processed FPS.", "Could", "O-04", "demo_output.mp4 + video_benchmark.json produced; recognised / missed / wrong-label counts computed against demo_ground_truth.json (TC-20, TC-21)."],
+        ["FR-14", "The system shall report robustness: accuracy by brightness and size of the test image, accuracy under blur, noise and darkening, and a CLAHE ablation.", "Should", "O-02", "robustness.json + figures generated by python -m tsr.robustness."],
         ["FR-13", "The system shall warn the user when confidence is below 0.60.", "Should", "O-03", "Low-confidence warning visible in UI (MT-02)."],
     ]
     d.table(["ID", "Requirement", "Priority", "Objective", "Acceptance criterion"], frs, [1.3, 7.0, 1.4, 1.5, 6.0], size=8)
@@ -74,7 +87,7 @@ def stage3() -> None:
         ["NFR-02", "Performance", "Median single-image API latency (preprocess + inference) < 100 ms on a laptop CPU.", "O-03"],
         ["NFR-03", "Throughput", "Video demo target >= 10 processed FPS at 640x360 on demo hardware; otherwise report measured FPS and bottleneck.", "O-04"],
         ["NFR-04", "Reliability", "No unhandled exception for malformed input; every error returns JSON with a 'detail' message.", "O-03"],
-        ["NFR-05", "Reproducibility", "Fixed seed (42), documented split, versioned requirements; results regenerable with one command per step.", "O-01, O-02"],
+        ["NFR-05", "Reproducibility", "Fixed data split (seed 42); every model trained with 5 seeds and reported as mean +/- std; versioned requirements; results regenerable with one command per step.", "O-01, O-02"],
         ["NFR-06", "Portability", "Runs on Windows/Linux with Python 3.12; Docker image provided for deployment.", "O-03"],
         ["NFR-07", "Maintainability", "Modular package (src/tsr), automated pytest suite run in GitHub Actions CI.", "All"],
         ["NFR-08", "Security", "Upload size limit (5 MB), content-type allow-list, no files written to disk by the API, non-root container user.", "O-03"],
@@ -115,9 +128,9 @@ def stage3() -> None:
     d.h("9. Traceability Matrix")
     d.table(["Objective", "Requirements", "Tasks (WBS)", "Test cases"], [
         ["O-01 Data preparation", "FR-01, FR-02, FR-03, NFR-05", "T-03, T-04, T-05", "TC-01..TC-05, TC-07, TC-09"],
-        ["O-02 Model training & comparison", "FR-04, FR-05, FR-06, FR-11, NFR-01", "T-06, T-07, T-08", "TC-06, TC-08, TC-13, MT-03"],
+        ["O-02 Model training & comparison", "FR-04, FR-05, FR-06, FR-11, FR-14, NFR-01", "T-06, T-07, T-08", "TC-06, TC-08, TC-13, TC-22, TC-23, MT-03"],
         ["O-03 API + UI", "FR-07..FR-10, FR-13, NFR-02, NFR-04, NFR-06, NFR-08, NFR-09", "T-09, T-10", "TC-10..TC-19, MT-01, MT-02"],
-        ["O-04 Video demo", "FR-12, NFR-03, NFR-10", "T-11, T-12", "TC-20, MT-04"],
+        ["O-04 Video demo", "FR-12, NFR-03, NFR-10", "T-11, T-12", "TC-20, TC-21, MT-04"],
     ], [4.0, 6.0, 3.0, 4.5])
 
     d.checklist([
@@ -132,7 +145,12 @@ def stage3() -> None:
 # =========================================================================== STAGE 4
 def stage4() -> None:
     eda = load("eda_summary.json")
-    d = Doc("Stage 4: System Analysis & Design", DATE)
+    d = Doc("Stage 4: System Analysis & Design", DATE, version="v2")
+    d.h("Document history")
+    d.box("v1 (30 November 2026) was finalised after implementation, like Stage 3. v2 (5 December 2026): the training "
+          "protocol is now the same for every model (v1 trained the CNN for up to 20 epochs and the transfer models for "
+          "12), every model is trained with 5 seeds, the deployment model is chosen on validation results only, latency "
+          "is measured end-to-end from the raw file, and a CLAHE ablation and robustness study were added.")
 
     d.h("1. System Overview")
     d.box("The system has an offline part (data preparation, training, evaluation, model selection) and an online part "
@@ -188,10 +206,11 @@ def stage4() -> None:
     d.table(["Setting", "Value", "Reason"], [
         ["Loss", "Class-weighted cross-entropy (inverse frequency, mean 1) + label smoothing 0.05", "Class imbalance 10.7x (Stage 2 decision)"],
         ["Optimiser / schedule", "AdamW (wd 1e-4) + One-Cycle LR; lr 2e-3 (CNN) / 1e-3 (transfer)", "Fast, stable convergence on CPU"],
-        ["Batch size / epochs", "128 / up to 20 (CNN) and 12 (transfer models); early stopping patience 5 on val macro F1", "Trained on a free Colab T4 GPU (~4 min per model)"],
-        ["Checkpoint selection", "Best validation macro F1 epoch; the official test set is used only for the final comparison", "No tuning on test data (O-01)"],
-        ["Deployment model choice", "Fastest model within 0.005 macro F1 of the best that meets p95 CPU latency < 100 ms", "Balances accuracy against NFR-02 latency and model size"],
-        ["Seed", "42 (Python, NumPy, PyTorch, split)", "Reproducibility (NFR-05)"],
+        ["Batch size / epochs", "128 / up to 20 for EVERY model; early stopping patience 5 on validation macro F1", "Same budget for all candidates (fair comparison); free Colab T4 GPU"],
+        ["Seeds", "Data split fixed (seed 42); 5 training seeds (42-46) per model; results reported as mean +/- std", "One seed cannot show whether a 1-image difference is real (NFR-05)"],
+        ["Checkpoint selection", "Best validation macro F1 epoch of each run", "No tuning on test data (O-01)"],
+        ["Deployment model choice", "Fastest family whose mean validation macro F1 is within 0.005 of the best and whose end-to-end p95 CPU latency < 100 ms; deploy that family's best-validation seed", "Test set is used once, for reporting; balances accuracy against NFR-02 latency and size"],
+        ["Ablation", "Baseline CNN re-trained without CLAHE (same protocol, same 5 seeds)", "Tests the CLAHE design decision instead of assuming it"],
     ], [3.5, 8.0, 6.0], size=8.5)
 
     d.h("5. API Design (FastAPI)")
@@ -236,7 +255,7 @@ def stage4() -> None:
           "app/streamlit_app.py      Streamlit UI (+ app/samples: 43 test images)\n"
           "notebooks/                Google Colab GPU training notebook\n"
           "scripts/                  data download, EDA, demo video, diagrams, Colab helpers, document builders\n"
-          "tests/                    pytest suite (TC-01 .. TC-20)\n"
+          "tests/                    pytest suite (TC-01 .. TC-23)\n"
           "models/best_model.pt      selected model checkpoint\n"
           "reports/                  metrics, figures, experiment log, demo video\n"
           "docs/                     deployment guide, architecture diagrams\n"

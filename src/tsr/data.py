@@ -60,24 +60,24 @@ def track_level_split(df: pd.DataFrame, val_fraction: float = VAL_TRACK_FRACTION
 
 
 # --------------------------------------------------------------------------- caching
-def _load_many(paths, img_size: int) -> np.ndarray:
+def _load_many(paths, img_size: int, clahe: bool = True) -> np.ndarray:
     out = np.empty((len(paths), img_size, img_size, 3), dtype=np.uint8)
     for i, p in enumerate(paths):
-        out[i] = preprocess_array(read_image(p), img_size)
+        out[i] = preprocess_array(read_image(p), img_size, clahe)
     return out
 
 
-def load_cached(img_size: int, rebuild: bool = False) -> dict[str, np.ndarray]:
-    """Preprocess every image once and cache arrays in data/processed/gtsrb_<size>.npz."""
-    cache = PROCESSED_DIR / f"gtsrb_{img_size}.npz"
+def load_cached(img_size: int, rebuild: bool = False, clahe: bool = True) -> dict[str, np.ndarray]:
+    """Preprocess every image once and cache arrays in data/processed/gtsrb_<size>[_noclahe].npz."""
+    cache = PROCESSED_DIR / f"gtsrb_{img_size}{'' if clahe else '_noclahe'}.npz"
     if cache.exists() and not rebuild:
         return dict(np.load(cache))
     train_df = build_train_index()
     test_df = build_test_index()
     tr_mask, va_mask = track_level_split(train_df)
     print(f"[data] preprocessing {len(train_df)} train + {len(test_df)} test images at {img_size}px ...")
-    x_all = _load_many(train_df["path"], img_size)
-    x_test = _load_many(test_df["path"], img_size)
+    x_all = _load_many(train_df["path"], img_size, clahe)
+    x_test = _load_many(test_df["path"], img_size, clahe)
     arrays = {
         "x_train": x_all[tr_mask], "y_train": train_df["ClassId"].to_numpy()[tr_mask],
         "g_train": train_df["group"].to_numpy()[tr_mask].astype(str),

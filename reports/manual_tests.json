@@ -3,49 +3,56 @@
     "id": "MT-01",
     "scenario": "UI image tab: pick sample class_25.png (UI -> live FastAPI on :8010)",
     "expected": "Class name, confidence and top-5 chart shown",
-    "actual": "'Road work (class 25)', 85.7%, top-5 bar chart rendered",
-    "status": "PASS"
+    "actual": "'Road work (class 25)', 85.4%, top-5 list rendered, inference 9.0 ms via FastAPI",
+    "status": "PASS",
+    "date": "2026-12-06 (re-run with the v2 deployed checkpoint)"
   },
   {
     "id": "MT-02",
     "scenario": "Live API error paths via curl: corrupt PNG, text/plain, no file, 6 MB file",
     "expected": "400, 415, 422, 413 with JSON detail",
     "actual": "400, 415, 422, 413",
-    "status": "PASS"
+    "status": "PASS",
+    "date": "2026-12-06 (re-run with the v2 deployed checkpoint)"
   },
   {
     "id": "MT-03",
     "scenario": "UI model tab",
     "expected": "Comparison table + selected-model KPIs",
-    "actual": "baseline_cnn, 99.37% accuracy, macro F1 0.992, 27.4 ms",
-    "status": "PASS"
+    "actual": "baseline_cnn deployed; 99.36% \u00b1 0.28% mean test accuracy over 5 seeds, macro F1 0.9922 \u00b1 0.0036, 3.8 ms end-to-end (p95 5 ms); Robustness sub-tab shows both figures and the CLAHE ablation caption",
+    "status": "PASS",
+    "date": "2026-12-06 (re-run with the v2 deployed checkpoint)"
   },
   {
     "id": "MT-04",
     "scenario": "UI video tab: process bundled demo clip (300 frames, threshold 0.85)",
     "expected": "Annotated frames, download button, FPS >= 10",
-    "actual": "300 frames, 285 labelled boxes, 11.98 FPS, 6 annotated frames, download offered",
-    "status": "PASS"
+    "actual": "300 frames, 231 labelled boxes, 47.22 FPS on the server CPU (app + API running), 6 annotated frames, download offered",
+    "status": "PASS",
+    "date": "2026-12-06 (re-run with the v2 deployed checkpoint)"
   },
   {
     "id": "MT-05",
     "scenario": "Live API /predict (Stop sign) and /predict/batch (2 images)",
     "expected": "Correct classes and latency reported",
-    "actual": "Stop 96.3%; Speed limit (30km/h) 75.1% and Turn right ahead 97.0%; warm latency ~34 ms (first cold request 453 ms)",
-    "status": "PASS"
+    "actual": "Stop 94.8%; Speed limit (30km/h) 82.3% and Turn right ahead 95.9%; warm latency 8-10 ms",
+    "status": "PASS",
+    "date": "2026-12-06 (re-run with the v2 deployed checkpoint)"
   },
   {
     "id": "MT-06",
     "scenario": "Video recognition accuracy on the 21 signs in the demo clip",
     "expected": "No wrong labels; misses documented",
-    "actual": "14/21 signs recognised, 0 wrong labels; 7 missed by the colour region proposer (white/grey or low-saturation signs)",
-    "status": "PASS (with documented limitation)"
+    "actual": "Computed by scripts/run_video_demo.py against the clip's ground truth: 11/21 signs recognised (correct in >= 3 frames), 0 with a wrong label, 0 false-positive boxes; misses are signs the colour region proposer did not box or that stayed below the 0.85 threshold",
+    "status": "PASS",
+    "date": "2026-12-06 (re-run with the v2 deployed checkpoint)"
   },
   {
     "id": "MT-07",
     "scenario": "UI at phone width (428 px)",
     "expected": "Layout stacks without horizontal scroll",
-    "actual": "Columns stacked; chart and result readable",
-    "status": "PASS"
+    "actual": "Columns stacked; page width 428 px with no horizontal scroll (scrollWidth = 428)",
+    "status": "PASS",
+    "date": "2026-12-06 (re-run with the v2 deployed checkpoint)"
   }
 ]
